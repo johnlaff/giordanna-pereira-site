@@ -188,8 +188,8 @@ importers:
         specifier: ^14.4.9
         version: 14.4.9(@types/node@26.6.11)(astro@7.4.13(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.1))(esbuild@0.28.2)(workerd@1.20261123.1)(wrangler@4.167.0(@types/node@26.6.11))(yaml@2.9.1)
       '@sveltia/cms':
-        specifier: ^0.270.1
-        version: 0.270.1
+        specifier: ^5.1.0
+        version: 5.1.0
       astro:
         specifier: ^7.4.13
         version: 7.4.13(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.1)
@@ -1792,10 +1792,10 @@ packages:
   '@speed-highlight/core@1.2.24':
     resolution: {integrity: sha512-qeW2e1l78afw8VhRPfPQ1Gjj+KU5XFQ/OFV5ti6eTa9bruO7mJyZtA4vw0ofqmA3tKCkROE9xLk3VZoeRc98nw==}
 
-  '@sveltia/cms@0.270.1':
-    resolution: {integrity: sha512-y7OZjuOMP5AxNa9mNAGrpzk0eYZPuilrKFdv4jBOdlNDbtXZK3xybZW+uEQb+eP3YzLakHzl3OanOk7+WddPAg==}
+  '@sveltia/cms@5.1.0':
+    resolution: {integrity: sha512-HCv5/MCM1566qIBx9M/D9IWNC3HDN1TsuAbjly6VwYyLhANXEmOqHYxRbtqf19MzwLvkwHwAqpL1i50IU/HXkQ==}
     peerDependencies:
-      '@types/react': ^19.3.0
+      '@types/react': ^19.3.3
     peerDependenciesMeta:
       '@types/react':
         optional: true
@@ -6394,7 +6394,7 @@ snapshots:
 
   '@speed-highlight/core@1.2.24': {}
 
-  '@sveltia/cms@0.270.1':
+  '@sveltia/cms@5.1.0':
     dependencies:
       '@shikijs/langs': 4.6.0
       '@shikijs/themes': 4.6.0

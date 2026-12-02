@@ -236,7 +236,7 @@ test.describe('cadastrar pelo CMS', () => {
     // A Galeria é o único campo de várias imagens do formulário.
     await page.locator('input[type="file"][multiple]').first().setInputFiles(foto);
     // A foto é convertida no navegador antes de entrar no campo, e só então pode ser salva.
-    await expect(page.getByRole('button', { name: 'Remove Image' })).toBeVisible({
+    await expect(page.getByRole('button', { name: 'Remover Imagem' })).toBeVisible({
       timeout: 30_000,
     });
     await page.getByRole('button', { name: 'Salvar', exact: true }).click();
