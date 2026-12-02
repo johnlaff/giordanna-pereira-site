@@ -24,6 +24,10 @@ auditConfig:
 overrides:
   miniflare>sharp: ^0.35.5
   miniflare>undici: ^7.30.2
+  # ws <8.23.0 (GHSA-37g9-w4hg-h9qr, memória esgotada por pongs): o miniflare prende o 8.21.0 e o
+  # vite-plugin da Cloudflare traz o 8.22.0. Tirar quando os dois pedirem o 8.23 ou mais.
+  miniflare>ws: ^8.23.1
+  '@cloudflare/vite-plugin>ws': ^8.23.1
   tmp: '>=0.2.7'
   # O emnapi fica na 1: a binding wasm do rolldown pede o 2.0.0-beta, o pnpm o repassa como
   # peer ao @astrojs/check, e com ele o `astro check` não carrega.
