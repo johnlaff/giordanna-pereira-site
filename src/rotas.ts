@@ -55,6 +55,20 @@ export const sitemapDe = (rotas: readonly string[], site: URL): string =>
     '',
   ].join('\n');
 
+/** O que o sitemap escapa dentro de uma `<loc>`, do jeito escrito de volta ao caractere. */
+const desescapado = Object.fromEntries(
+  Object.entries(escapado).map(([caractere, entidade]) => [entidade, caractere]),
+);
+
+/**
+ * As URLs de um sitemap, na ordem em que ele as lista: o caminho inverso de `sitemapDe`. É
+ * como o aviso ao IndexNow descobre as páginas do site no ar (ADR 0018).
+ */
+export const urlsDoSitemap = (xml: string): string[] =>
+  [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url = '']) =>
+    url.replace(/&(amp|lt|gt|quot|apos);/g, (entidade) => desescapado[entidade] ?? entidade),
+  );
+
 /**
  * O `robots.txt`. O site inteiro é público, menos o CMS e o login dele, que não são conteúdo;
  * o resto que há a dizer ao buscador é onde está o sitemap. A página do CMS também se declara
