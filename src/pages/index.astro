@@ -5,18 +5,24 @@ import Ferramentas from '../components/Ferramentas.astro';
 import Hero from '../components/Hero.astro';
 import Revelar from '../components/Revelar.astro';
 import Sobre from '../components/Sobre.astro';
-import { dadosDaPessoa, dadosDoWebSite } from '../compartilhamento/dados-estruturados';
+import { arquivoDoImg, variantesDoRetrato } from '../components/variantes';
+import { dadosDoPerfil, dadosDoWebSite } from '../compartilhamento/dados-estruturados';
+import { sobre } from '../config';
 import Base from '../layouts/Base.astro';
 
 if (Astro.site === undefined)
   throw new Error('sem `site` em astro.config.ts, o JSON-LD não tem URL');
+const retrato = {
+  caminho: await arquivoDoImg(variantesDoRetrato),
+  textoAlternativo: sobre.retratoAlt,
+};
 ---
 
 <Base
   secao="home"
   hero
   rota="/"
-  dadosEstruturados={[dadosDaPessoa(Astro.site), dadosDoWebSite(Astro.site)]}
+  dadosEstruturados={[dadosDoPerfil(Astro.site, retrato), dadosDoWebSite(Astro.site)]}
 >
   <Revelar />
   <Hero />

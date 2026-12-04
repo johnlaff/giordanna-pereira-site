@@ -8,11 +8,10 @@
  * o `isolation: isolate` no bloco da foto, que prende o `-1` ali dentro.
  */
 import { Picture } from 'astro:assets';
-import retrato from '../assets/retrato-cv.webp';
 import { sobre } from '../config';
 import { lerDaHome } from '../home';
-import { qualidadeDeImagem } from '../imagens';
 import { prenderUltimaPalavra } from '../tipografia';
+import { formatos, variantesDoRetrato } from './variantes';
 
 const { paragrafos, credenciais } = await lerDaHome('sobre');
 ---
@@ -22,11 +21,8 @@ const { paragrafos, credenciais } = await lerDaHome('sobre');
     <div class="about-grid">
       <div class="about-photo rv">
         <Picture
-          src={retrato}
-          formats={['avif']}
-          fallbackFormat="webp"
-          quality={qualidadeDeImagem}
-          widths={[340, 520, 778]}
+          {...variantesDoRetrato}
+          {...formatos}
           sizes="(max-width: 820px) 340px, 34vw"
           alt={sobre.retratoAlt}
           loading="lazy"
