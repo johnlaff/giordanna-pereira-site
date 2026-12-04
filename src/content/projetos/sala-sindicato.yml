@@ -24,3 +24,22 @@ galeria:
   - ../../assets/sind-p03.webp
   - ../../assets/sind-p04.webp
   - ../../assets/sind-p05.webp
+textosAlternativos:
+  - imagem: /src/assets/sind-r04.webp
+    texto: Sala com mesa de reuniões de madeira e cadeiras pretas, mesa de atendimento diante de painel de madeira e porta de vidro
+  - imagem: /src/assets/sind-r01.webp
+    texto: Mesa de atendimento com duas cadeiras diante de painel de madeira com espaço para o logotipo, e vasos de plantas
+  - imagem: /src/assets/sind-r02.webp
+    texto: Cantinho do café com aparador de madeira e bege, cafeteira e xícaras, logotipo na parede e porta de madeira
+  - imagem: /src/assets/sind-r03.webp
+    texto: Mesa de reuniões de madeira com cadeiras pretas, painel de TV suspenso, cantinho do café e bancada com cuba
+  - imagem: /src/assets/sind-p01.webp
+    texto: Planta baixa cotada e planta de layout da sala, com mesa de reuniões, atendimento, café e indicação dos acessos
+  - imagem: /src/assets/sind-p02.webp
+    texto: Vista cotada da parede do cantinho do café, da porta e do painel da TV, com indicação dos materiais
+  - imagem: /src/assets/sind-p03.webp
+    texto: Vista cotada da parede do atendimento, com o painel de madeira do logotipo, mesas e bancada
+  - imagem: /src/assets/sind-p04.webp
+    texto: Vista cotada da parede das portas, com mesa de atendimento, prateleiras e o cantinho do café
+  - imagem: /src/assets/sind-p05.webp
+    texto: Vista cotada da parede da bancada, com armários superiores, geladeira, mesa de reuniões e painel da TV

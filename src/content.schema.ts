@@ -2,7 +2,8 @@
  * Contrato do conteúdo editável: a forma de cada arquivo que Giordanna edita no CMS — Projeto,
  * Depoimento, Sobre e Familiaridade —, as invariantes entre eles — a Ordem dos Projetos e o
  * desempate dela, a sequência dos Depoimentos, os níveis da Familiaridade — e as leituras que
- * derivam delas: a sequência, os vizinhos de cada Projeto, a Capa e a ordem da Familiaridade.
+ * derivam delas: a sequência, os vizinhos de cada Projeto, a Capa, o Texto alternativo de cada
+ * imagem da Galeria e a ordem da Familiaridade.
  * Tudo vale no build e muda pelo mesmo motivo — uma mudança no que o CMS deixa editar —, por
  * isso mora junto.
  *
@@ -69,6 +70,13 @@ export const esquemaDeProjeto = <T extends z.ZodType>(imagem: () => T) =>
      * vazia: o CMS não grava campo opcional em branco.
      */
     galeria: z.array(imagem()).default([]),
+    /**
+     * O que cada imagem da Galeria mostra, para quem usa leitor de tela e para a busca de
+     * imagens. Fica numa lista à parte, ligada pela imagem, para a Galeria continuar aceitando
+     * várias imagens de uma vez no CMS; uma imagem sem texto é nomeada pela posição
+     * (`textosDaGaleria`).
+     */
+    textosAlternativos: z.array(z.object({ imagem: imagem(), texto: texto() })).default([]),
     ordem: z.int(),
   });
 
@@ -159,6 +167,27 @@ type ProjetoIlustrado<T> = { data: { capa?: T | undefined; galeria: readonly T[]
  */
 export function capaDe<T>({ data }: ProjetoIlustrado<T>): T | undefined {
   return data.capa ?? data.galeria[0];
+}
+
+type ProjetoDescrito<T> = {
+  titulo: string;
+  galeria: readonly T[];
+  textosAlternativos: readonly { imagem: T; texto: string }[];
+};
+
+/**
+ * O Texto alternativo de cada imagem da Galeria, na ordem dela. A imagem que a Giordanna não
+ * descreveu é nomeada pelo título do Projeto e pela posição, e o texto de uma imagem que saiu
+ * da Galeria fica sem efeito: nenhum dos dois casos derruba a publicação. `chave` diz quando
+ * duas referências são a mesma imagem — o `src` que o build resolve, que é o mesmo para
+ * `../../assets/x.webp` e `/src/assets/x.webp`, os dois jeitos de o CMS gravar o caminho.
+ */
+export function textosDaGaleria<T>(
+  { titulo, galeria, textosAlternativos }: ProjetoDescrito<T>,
+  chave: (imagem: T) => string,
+): string[] {
+  const porImagem = new Map(textosAlternativos.map(({ imagem, texto }) => [chave(imagem), texto]));
+  return galeria.map((imagem, i) => porImagem.get(chave(imagem)) ?? `${titulo} — imagem ${i + 1}`);
 }
 
 /**

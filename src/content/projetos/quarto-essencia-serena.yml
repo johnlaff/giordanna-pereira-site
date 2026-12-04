@@ -42,3 +42,64 @@ galeria:
   - /src/assets/wg-int-luanna-ep-r2-27.webp
   - /src/assets/wg-int-luanna-ep-r2-28.webp
   - /src/assets/wg-int-luanna-ep-r2-29.webp
+textosAlternativos:
+  - imagem: /src/assets/01-1.webp
+    texto: Suíte com penteadeira suspensa e cadeira branca, escrivaninha, painel curvo da TV e nichos com iluminação embutida
+  - imagem: /src/assets/02-1.webp
+    texto: Parede da TV com painel de canto curvo iluminado, escrivaninha suspensa com cadeira branca e nichos iluminados
+  - imagem: /src/assets/03-1.webp
+    texto: Escrivaninha e painel da TV vistos de frente, com nichos iluminados, cortina romana e janela com vista para as árvores
+  - imagem: /src/assets/04-1.webp
+    texto: Quarto visto da cama, com espelhos de topo arredondado, penteadeira, nichos iluminados, TV e escrivaninha
+  - imagem: /src/assets/05-1.webp
+    texto: Cama de casal com cabeceira curva iluminada, quadros na parede, cortina romana e penteadeira com espelho
+  - imagem: /src/assets/06-1.webp
+    texto: Banheiro com paredes marmorizadas, box de vidro, painel de madeira no chuveiro, armário espelhado e bancada com cuba de apoio
+  - imagem: /src/assets/wg-int-luanna-ep-r2-06.webp
+    texto: Planta de layout da suíte com quarto, closet e banheiro, móveis indicados e amostras de materiais
+  - imagem: /src/assets/wg-int-luanna-ep-r2-07.webp
+    texto: Planta baixa cotada da suíte, com as áreas do banheiro, do closet e do quarto
+  - imagem: /src/assets/wg-int-luanna-ep-r2-08.webp
+    texto: Planta de pontos elétricos e hidráulicos da suíte, com legenda de tomadas, interruptores e pontos de água
+  - imagem: /src/assets/wg-int-luanna-ep-r2-09.webp
+    texto: Planta de revestimentos da suíte, com piso marmorizado e legenda das tintas e dos pisos
+  - imagem: /src/assets/wg-int-luanna-ep-r2-10.webp
+    texto: Planta de forro e luminotécnica da suíte, com perfis de LED, spots, legenda e detalhes das sancas
+  - imagem: /src/assets/wg-int-luanna-ep-r2-11.webp
+    texto: Vistas cotadas das paredes da escrivaninha e da cabeceira, com indicação da marcenaria e dos acabamentos
+  - imagem: /src/assets/wg-int-luanna-ep-r2-12.webp
+    texto: Vista cotada da parede do closet e da penteadeira, com espelhos de topo arredondado e indicação dos acabamentos
+  - imagem: /src/assets/wg-int-luanna-ep-r2-13.webp
+    texto: Vista cotada da parede da cama e da janela, com cabeceira curva, escrivaninha e nichos do banheiro
+  - imagem: /src/assets/wg-int-luanna-ep-r2-14.webp
+    texto: Vistas cotadas das paredes do closet, com armários de portas de vidro e porta de madeira
+  - imagem: /src/assets/wg-int-luanna-ep-r2-15.webp
+    texto: Vistas cotadas das paredes do banheiro, com box de vidro, painel de madeira, armário e bancada
+  - imagem: /src/assets/wg-int-luanna-ep-r2-16.webp
+    texto: 'Detalhamento do painel da TV, do rack e da escrivaninha: perspectiva isométrica e vistas cotadas'
+  - imagem: /src/assets/wg-int-luanna-ep-r2-17.webp
+    texto: 'Detalhamento do rack suspenso com frentes de palhinha: perspectiva isométrica, vistas e corte'
+  - imagem: /src/assets/wg-int-luanna-ep-r2-18.webp
+    texto: 'Detalhamento da escrivaninha suspensa com gaveteiro: perspectiva isométrica, vistas e corte'
+  - imagem: /src/assets/wg-int-luanna-ep-r2-19.webp
+    texto: 'Detalhamento do painel e da cabeceira curva: perspectiva isométrica e vista superior cotada'
+  - imagem: /src/assets/wg-int-luanna-ep-r2-20.webp
+    texto: Vistas frontal e lateral cotadas do painel e da cabeceira curva da cama
+  - imagem: /src/assets/wg-int-luanna-ep-r2-21.webp
+    texto: 'Detalhamento do painel e da penteadeira suspensa: perspectiva isométrica e vista frontal cotada'
+  - imagem: /src/assets/wg-int-luanna-ep-r2-22.webp
+    texto: 'Detalhamento da penteadeira: vista superior, planta baixa, prateleiras e corte transversal'
+  - imagem: /src/assets/wg-int-luanna-ep-r2-23.webp
+    texto: 'Detalhamento do armário do closet com portas de vidro: perspectiva isométrica, vistas superiores e puxador'
+  - imagem: /src/assets/wg-int-luanna-ep-r2-24.webp
+    texto: Vistas frontais cotadas do armário do closet, com e sem portas, mostrando gavetas e cabideiros
+  - imagem: /src/assets/wg-int-luanna-ep-r2-25.webp
+    texto: Vistas laterais e corte transversal cotados do armário do closet, com gavetas e prateleiras
+  - imagem: /src/assets/wg-int-luanna-ep-r2-26.webp
+    texto: 'Detalhamento do segundo armário do closet: perspectiva isométrica e vistas frontais com e sem portas'
+  - imagem: /src/assets/wg-int-luanna-ep-r2-27.webp
+    texto: Vistas laterais, cortes, vista superior e planta baixa cotados do segundo armário do closet
+  - imagem: /src/assets/wg-int-luanna-ep-r2-28.webp
+    texto: 'Detalhamento do armário espelhado do banheiro: perspectiva isométrica, vistas, cortes e planta'
+  - imagem: /src/assets/wg-int-luanna-ep-r2-29.webp
+    texto: 'Detalhamento da bancada de mármore do banheiro com cuba de apoio: perspectiva, vistas, corte e prateleira'

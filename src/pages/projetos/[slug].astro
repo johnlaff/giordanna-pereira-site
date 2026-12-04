@@ -4,7 +4,7 @@ import { dadosDoProjeto } from '../../compartilhamento/dados-estruturados';
 import Compartilhe from '../../components/Compartilhe.astro';
 import Ficha from '../../components/Ficha.astro';
 import Galeria from '../../components/Galeria.astro';
-import { ordenarProjetos, vizinhosNaOrdem } from '../../content.schema';
+import { ordenarProjetos, textosDaGaleria, vizinhosNaOrdem } from '../../content.schema';
 import Base from '../../layouts/Base.astro';
 import { rotaDoProjeto } from '../../rotas';
 
@@ -21,6 +21,7 @@ const { titulo, tipo, descricao, ferramentas, galeria } = projeto.data;
 if (Astro.site === undefined)
   throw new Error('sem `site` em astro.config.ts, o JSON-LD não tem URL');
 const rota = rotaDoProjeto(projeto.id);
+const textosAlternativos = textosDaGaleria(projeto.data, (imagem) => imagem.src);
 ---
 
 <Base
@@ -48,7 +49,7 @@ const rota = rotaDoProjeto(projeto.id);
         <Compartilhe titulo={titulo} rota={rota} />
       </Ficha>
     </div>
-    <Galeria imagens={galeria} titulo={titulo} />
+    <Galeria imagens={galeria} textosAlternativos={textosAlternativos} titulo={titulo} />
     {vizinhos && (
       <nav class="pn" aria-label="Outros projetos">
         <a href={rotaDoProjeto(vizinhos.anterior.id)}>

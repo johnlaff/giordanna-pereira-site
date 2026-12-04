@@ -62,10 +62,16 @@ for (const [i, { slug, rota, dados }] of projetos.entries()) {
     }
     await expect(emBreve).toHaveCount(0);
     // Renders antes das pranchas: a ordem do arquivo é a ordem da página, imagem a imagem.
+    // O texto alternativo é o que a Giordanna escreveu para a imagem, ligado pelo arquivo
+    // (o CMS grava o caminho de dois jeitos), e o botão que a abre se descreve por ele.
     for (const [n, caminho] of dados.galeria.entries()) {
       const imagem = page.locator('.gal img').nth(n);
+      const texto =
+        dados.textosAlternativos?.find((t) => chaveDaImagem(t.imagem) === chaveDaImagem(caminho))
+          ?.texto ?? `${dados.titulo} — imagem ${n + 1}`;
       await expect(imagem).toHaveAttribute('src', new RegExp(`/${chaveDaImagem(caminho)}\\.`));
-      await expect(imagem).toHaveAttribute('alt', `${dados.titulo} — imagem ${n + 1}`);
+      await expect(imagem).toHaveAttribute('alt', texto);
+      await expect(page.locator('.gal .item').nth(n)).toHaveAccessibleDescription(texto);
     }
   });
 

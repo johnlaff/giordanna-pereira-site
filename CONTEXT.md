@@ -22,6 +22,10 @@ _Avoid_: cover, thumbnail, destaque
 A lista ordenada de imagens de um Projeto. Renders vêm primeiro; pranchas, por último. As imagens entram em linhas justificadas — cada linha preenche a largura, com a mesma altura dentro dela — e nenhuma perde mais de um quarto da altura: quando preencher a largura custaria mais que isso, a linha cede altura, e se nem assim couber, ela termina antes da borda.
 _Avoid_: gallery, fotos, álbum
 
+**Texto alternativo**:
+O que uma imagem da Galeria mostra, numa frase, para quem usa leitor de tela e para a busca de imagens. A Giordanna o escreve no CMS, numa lista à parte da Galeria que liga cada texto à sua imagem; a imagem sem texto é nomeada pelo título do Projeto e pela posição, e o texto de uma imagem que saiu da Galeria fica sem efeito.
+_Avoid_: alt, legenda, descrição da imagem
+
 **Abertura**:
 A primeira imagem da Galeria quando é paisagem: ocupa a largura toda em faixa de no máximo meia largura de altura, recortada no centro. Diante de uma imagem quase quadrada, a faixa cede altura para respeitar o teto de recorte da Galeria.
 _Avoid_: hero, destaque, capa da galeria
@@ -131,6 +135,7 @@ Identificadores sem acento nem cedilha; acentos só no rótulo que Giordanna vê
 | Equipe         | `equipe`      | Equipe        |
 | Link da equipe | `equipeUrl`   | Link da equipe |
 | Galeria        | `galeria`     | Galeria       |
+| Texto alternativo | `textosAlternativos` | Textos alternativos |
 | Ordem          | `ordem`       | —             |
 
 A Ordem não tem campo no formulário: Giordanna a muda pelo botão Reordenar da lista do CMS,

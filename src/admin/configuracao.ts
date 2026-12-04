@@ -178,6 +178,35 @@ export const configuracaoDoCms = (origem: string): CmsConfig => ({
           choose_url: false,
           hint: 'Renders primeiro, pranchas por último. Sem imagens, o projeto aparece como Em breve.',
         },
+        {
+          // Uma lista à parte, e não um texto dentro da Galeria: assim a Galeria continua
+          // aceitando várias imagens de uma vez. O que liga as duas é a imagem escolhida.
+          name: 'textosAlternativos',
+          label: 'Textos alternativos',
+          label_singular: 'Texto alternativo',
+          widget: 'list',
+          required: false,
+          collapsed: 'auto',
+          summary: '{{texto}}',
+          thumbnail: 'imagem',
+          hint: 'Opcional. O que cada imagem da Galeria mostra, em uma frase, para quem usa leitor de tela e para o Google Imagens. A imagem sem texto fica só com o nome do projeto e a posição, como "Mini Casa — imagem 2".',
+          fields: [
+            {
+              name: 'imagem',
+              label: 'Imagem',
+              widget: 'image',
+              choose_url: false,
+              hint: 'Escolha a mesma imagem que está na Galeria.',
+            },
+            {
+              name: 'texto',
+              label: 'Texto',
+              widget: 'string',
+              hint: 'Como "Cozinha com armários verdes e ilha de pedra". Sem "imagem de" nem o nome do projeto.',
+              pattern: semHtml,
+            },
+          ],
+        },
       ],
     },
     {

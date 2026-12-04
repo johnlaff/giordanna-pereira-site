@@ -20,6 +20,8 @@ export type Projeto = {
   /** Sem Capa, a primeira imagem da Galeria representa o Projeto. */
   capa?: string;
   galeria: string[];
+  /** O que cada imagem mostra; a imagem sem texto é nomeada pelo título e pela posição. */
+  textosAlternativos?: { imagem: string; texto: string }[];
   ordem: number;
 };
 

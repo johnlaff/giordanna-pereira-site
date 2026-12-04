@@ -38,3 +38,50 @@ galeria:
   - /src/assets/wg-int-deusirene-cozinha-sala-1-r03-14.webp
   - /src/assets/wg-int-deusirene-cozinha-sala-1-r03-15.webp
   - /src/assets/wg-int-deusirene-cozinha-sala-1-r03-16.webp
+textosAlternativos:
+  - imagem: /src/assets/captura-de-tela-2026-09-27-205417.webp
+    texto: Painel de TV com revestimento em espinha de peixe verde e cobre, rack suspenso, nichos iluminados e lustre de anéis
+  - imagem: /src/assets/vista-02.webp
+    texto: Cozinha com armários verde-sálvia do piso ao teto, bancada preta com cuba, forno e micro-ondas embutidos
+  - imagem: /src/assets/vista-03.webp
+    texto: Detalhe de nichos iluminados com objetos decorativos ao lado do revestimento em espinha de peixe verde e cobre
+  - imagem: /src/assets/vista-04.webp
+    texto: Cozinha verde-sálvia com ilha de pedra verde e preta, banquetas, coifas de inox cilíndricas e pendentes
+  - imagem: /src/assets/vista-05.webp
+    texto: Cozinha integrada com mesa de pedra verde, cadeiras escuras, adega na parede de pedra e marcenaria verde
+  - imagem: /src/assets/vista-06.webp
+    texto: Ilha com mesa de pedra verde, coifa de inox, cristaleira de vidro escuro e adega de parede junto à janela
+  - imagem: /src/assets/vista-07.webp
+    texto: Ilha de pedra verde com cadeiras escuras, coifa de inox e armários verde-sálvia com eletrodomésticos embutidos
+  - imagem: /src/assets/vista-08.webp
+    texto: Sala de estar com sofá claro, parede preta com três quadros brancos, painel de TV revestido e lustre de anéis
+  - imagem: /src/assets/vista-09.webp
+    texto: Sala de estar vista de frente, com sofá claro, parede preta com três quadros e lustre de anéis dourados
+  - imagem: /src/assets/enscape_2025-10-21-23-38-57.webp
+    texto: Detalhe dos nichos de madeira verde com fita de LED e esculturas, entre o painel revestido e a parede preta
+  - imagem: /src/assets/enscape_2025-10-21-23-44-48.webp
+    texto: Adega de parede com suportes metálicos para garrafas de vinho sobre revestimento de pedra branca
+  - imagem: /src/assets/fachada-02.webp
+    texto: Fachada com volume vertical preto em tijolos com frestas, janela alta de vidro e parede azul ao fundo
+  - imagem: /src/assets/fachada.webp
+    texto: Fachada da casa com parede azul-marinho, volume vertical preto com janela alta e carro branco na garagem
+  - imagem: /src/assets/wg-int-deusirene-cozinha-sala-1-r03-02.webp
+    texto: Planta baixa técnica cotada da cozinha, da sala de estar e da adega, com a ilha no centro
+  - imagem: /src/assets/wg-int-deusirene-cozinha-sala-1-r03-03.webp
+    texto: Planta de mobiliário da cozinha e da sala, com ilha, banquetas, sofá e legenda numerada dos itens
+  - imagem: /src/assets/wg-int-deusirene-cozinha-sala-1-r03-07.webp
+    texto: Vista cotada da fachada e vista interna da parede com a porta e a adega, com indicação dos acabamentos
+  - imagem: /src/assets/wg-int-deusirene-cozinha-sala-1-r03-08.webp
+    texto: Vistas cotadas das paredes da cozinha e da sala, com marcenaria verde, painel da TV e acabamentos indicados
+  - imagem: /src/assets/wg-int-deusirene-cozinha-sala-1-r03-09.webp
+    texto: Vistas da sala e da adega com detalhes ampliados dos suportes de garrafa e indicação dos materiais
+  - imagem: /src/assets/wg-int-deusirene-cozinha-sala-1-r03-12.webp
+    texto: 'Detalhamento do balcão ilha em pedra verde e preta: perspectivas isométricas, planta, vistas e corte'
+  - imagem: /src/assets/wg-int-deusirene-cozinha-sala-1-r03-13.webp
+    texto: 'Detalhamento dos armários da bancada da cozinha: perspectiva isométrica e plantas cotadas'
+  - imagem: /src/assets/wg-int-deusirene-cozinha-sala-1-r03-14.webp
+    texto: Vistas frontais dos armários da cozinha com e sem portas, e cortes com as prateleiras e gavetas
+  - imagem: /src/assets/wg-int-deusirene-cozinha-sala-1-r03-15.webp
+    texto: 'Detalhamento do armário da geladeira e da cristaleira: perspectiva isométrica, vistas e cortes'
+  - imagem: /src/assets/wg-int-deusirene-cozinha-sala-1-r03-16.webp
+    texto: 'Detalhamento do rack suspenso e do painel da TV: perspectiva isométrica, vistas e planta'

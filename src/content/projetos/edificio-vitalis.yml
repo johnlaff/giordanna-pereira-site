@@ -44,3 +44,66 @@ galeria:
   - ../../assets/vitalis-d24.webp
   - ../../assets/vitalis-d25.webp
   - ../../assets/vitalis-d26.webp
+textosAlternativos:
+  - imagem: /src/assets/hero.webp
+    texto: Fachada curva com brises de madeira e jardins verticais, vista entre as copas das árvores
+  - imagem: /src/assets/vitalis-torre-sky.webp
+    texto: Vista aérea do edifício de brises de madeira e faixas de vegetação, com térreo em curvas ajardinadas na esquina
+  - imagem: /src/assets/vitalis-g1.webp
+    texto: Torre com brises de madeira e jardins verticais sobre um embasamento curvo com terraço arborizado e acesso de carros
+  - imagem: /src/assets/vitalis-g2.webp
+    texto: Torre vista da avenida, com o nome Vitalis na fachada, painéis de vegetação e ciclovia ao longo do canteiro central
+  - imagem: /src/assets/vitalis-g3.webp
+    texto: Vista frontal do edifício estreito com brises de madeira, marquise curva ajardinada e gramado em primeiro plano
+  - imagem: /src/assets/vitalis-d01.webp
+    texto: Entrada coberta por marquise circular com jardim na laje, pilares cilíndricos, canteiros floridos e carro no embarque
+  - imagem: /src/assets/vitalis-d02.webp
+    texto: Calçada sob a marquise de forro de madeira, entre muretas curvas de pedra e canteiros tropicais, com pedestres
+  - imagem: /src/assets/vitalis-d03.webp
+    texto: Térreo com marquises curvas de forro de madeira, canteiros floridos, árvore no centro e pessoas na calçada
+  - imagem: /src/assets/vitalis-d04.webp
+    texto: Praça coberta do térreo com espelho d'água circular em volta de uma árvore, ciclista e fachada de vidro ao fundo
+  - imagem: /src/assets/vitalis-d05.webp
+    texto: Fachada lateral com o letreiro Vitalis em madeira, jardim vertical, marquise curva e canteiros junto à calçada
+  - imagem: /src/assets/vitalis-d06.webp
+    texto: Terraço com deck de madeira, mesas sob ombrelone e vegetação tropical junto aos brises de madeira
+  - imagem: /src/assets/vitalis-d07.webp
+    texto: Terraço arborizado com deck de madeira, banco curvo em volta de um canteiro, pessoas e vista da cidade
+  - imagem: /src/assets/vitalis-d08.webp
+    texto: Terraço-jardim com deck de madeira, canteiros floridos, ombrelone e trepadeiras pendendo da fachada
+  - imagem: /src/assets/vitalis-d09.webp
+    texto: Estar com sofá curvo rosado, mesas de apoio cobre, luminária pendente e parede de cimento queimado
+  - imagem: /src/assets/vitalis-d10.webp
+    texto: Estar com sofá curvo rosado entre pilares, forro de madeira e brises verticais filtrando a luz
+  - imagem: /src/assets/vitalis-d11.webp
+    texto: Recepção com balcão curvo, parede de pedra, forro de madeira, pendentes de vidro e pessoas circulando
+  - imagem: /src/assets/vitalis-d12.webp
+    texto: Mezanino com frase em letreiro na parede, pessoas sentadas e vista para a quadra de tijolos aparentes
+  - imagem: /src/assets/vitalis-d13.webp
+    texto: Quadra poliesportiva coberta com paredes de tijolo aparente, piso de madeira, tabela de basquete e arquibancada
+  - imagem: /src/assets/vitalis-d14.webp
+    texto: Quadra coberta com piso de madeira e paredes de tijolo, vista de cima, com pessoas jogando bola
+  - imagem: /src/assets/vitalis-d15.webp
+    texto: Piscina coberta entre pilares de concreto, com brises de madeira, espreguiçadeiras e banhistas
+  - imagem: /src/assets/vitalis-d16.webp
+    texto: Piscina coberta com espreguiçadeiras de madeira dentro d'água, pilares de concreto e luz entre brises
+  - imagem: /src/assets/vitalis-d17.webp
+    texto: Piscina coberta com frase em letreiro na parede, pilares de concreto e pessoas tomando sol na borda
+  - imagem: /src/assets/vitalis-d18.webp
+    texto: Praça de convivência coberta com espelho d'água, mesas, jardineiras e vegetação pendente do forro
+  - imagem: /src/assets/vitalis-d19.webp
+    texto: Espelho d'água diante de jardim vertical, café ao fundo, mesas e vegetação pendente do forro
+  - imagem: /src/assets/vitalis-d20.webp
+    texto: Área de convivência com mesas, banco corrido, parede de pedra e vitrines de sorveteria e café
+  - imagem: /src/assets/vitalis-d21.webp
+    texto: Espaço coberto com espelho d'água, jardineira curva de folhagens, parede de pedra e mesas
+  - imagem: /src/assets/vitalis-d22.webp
+    texto: Planta humanizada do térreo, com recepção, convivência, circulações, jardins e estacionamento
+  - imagem: /src/assets/vitalis-d23.webp
+    texto: Planta humanizada do mezanino, com convivência, restaurante, circulações e jardins ao redor
+  - imagem: /src/assets/vitalis-d24.webp
+    texto: Planta humanizada do primeiro pavimento, com deck de madeira de formato orgânico, piscina e jardins
+  - imagem: /src/assets/vitalis-d25.webp
+    texto: Cortes AA e BB do edifício, com os pavimentos, os subsolos e as cotas de nível
+  - imagem: /src/assets/vitalis-d26.webp
+    texto: Cortes CC e DD do edifício, com os pavimentos, os subsolos e as cotas de nível

@@ -70,10 +70,27 @@ const conferirParidade = (onde: string, campos: Campo[], forma: Record<string, z
     );
 };
 
+/** Confere que o formulário do CMS recusa HTML no campo antes do commit. */
+const barraHtml = (campo: Campo | undefined) => {
+  assert.ok(campo?.pattern, `${campo?.name} sem padrão`);
+  assert.equal(new RegExp(campo.pattern[0]).test('<b>UFU</b>'), false, campo.name);
+};
+
 test('os campos do Projeto no CMS são os do schema, obrigatórios nos mesmos lugares', () => {
   // A Ordem não é campo do formulário: quem a grava é o modo Reordenar (teste abaixo).
   const doFormulario = esquemaDeProjeto(() => z.string()).omit({ ordem: true });
   conferirParidade('projetos', camposDa('projetos'), doFormulario.shape);
+});
+
+test('o Texto alternativo no CMS liga uma imagem a um texto, os dois obrigatórios', () => {
+  const textos = camposDa('projetos').find((c) => c.name === 'textosAlternativos');
+  assert.ok(textos?.fields, 'a lista de Textos alternativos não está no CMS');
+  conferirParidade(
+    'projetos.textosAlternativos',
+    textos.fields,
+    esquemaDeProjeto(() => z.string()).shape.textosAlternativos.unwrap().element.shape,
+  );
+  barraHtml(textos.fields.find((c) => c.name === 'texto'));
 });
 
 test('a Ordem do Projeto muda arrastando a lista do CMS, e não num campo do formulário', () => {
@@ -152,17 +169,13 @@ test('os campos da Familiaridade no CMS são os do schema, e o nível só oferec
 });
 
 test('o formulário da home barra HTML', () => {
-  const barra = (campo: Campo | undefined) => {
-    assert.ok(campo?.pattern, `${campo?.name} sem padrão`);
-    assert.equal(new RegExp(campo.pattern[0]).test('<b>UFU</b>'), false, campo.name);
-  };
   const sobre = camposDoArquivo('sobre');
-  barra(sobre.find((c) => c.name === 'paragrafos')?.field);
+  barraHtml(sobre.find((c) => c.name === 'paragrafos')?.field);
   const credencial = sobre.find((c) => c.name === 'credenciais')!.fields!;
-  barra(credencial.find((c) => c.name === 'rotulo'));
-  barra(credencial.find((c) => c.name === 'linhas')?.field);
+  barraHtml(credencial.find((c) => c.name === 'rotulo'));
+  barraHtml(credencial.find((c) => c.name === 'linhas')?.field);
   const item = camposDoArquivo('familiaridade').find((c) => c.name === 'itens')!.fields!;
-  barra(item.find((c) => c.name === 'nome'));
+  barraHtml(item.find((c) => c.name === 'nome'));
 });
 
 /** O que o formulário do CMS faz com um valor: aceita, ou barra com a mensagem do padrão. */

@@ -25,3 +25,26 @@ galeria:
   - ../../assets/gineco-p02.webp
   - ../../assets/gineco-p03.webp
   - ../../assets/gineco-p04.webp
+textosAlternativos:
+  - imagem: /src/assets/gineco-r04.webp
+    texto: Sala da médica com mesa branca de tampo curvo, poltrona para a paciente, estante com livros e painel ripado de madeira
+  - imagem: /src/assets/gineco-r01.webp
+    texto: Recepção com balcão de formato orgânico, painel de madeira e porta de correr aberta para a sala de atendimento
+  - imagem: /src/assets/gineco-r02.webp
+    texto: Sanitário com paredes revestidas de rosa, bancada branca com puxadores dourados e porta com espelho
+  - imagem: /src/assets/gineco-r03.webp
+    texto: Sanitário acessível com revestimento rosa, barras de apoio douradas, bacia sanitária e vasos de plantas
+  - imagem: /src/assets/gineco-r05.webp
+    texto: Sala de exames com maca ginecológica, bancada branca com armários e gavetas e janela com persiana
+  - imagem: /src/assets/gineco-r06.webp
+    texto: Espera com duas poltronas brancas, aparador de madeira com cafeteira e porta de madeira
+  - imagem: /src/assets/gineco-r07.webp
+    texto: Sala de exames vista pela porta de correr de madeira, com maca, bancadas brancas e foco de luz na parede
+  - imagem: /src/assets/gineco-p01.webp
+    texto: Prancha técnica com seis plantas baixas do consultório, com cotas, layout, instalações e forro, e quadro de informações
+  - imagem: /src/assets/gineco-p02.webp
+    texto: Prancha técnica com as vistas cotadas das paredes internas do consultório e quadro de especificações
+  - imagem: /src/assets/gineco-p03.webp
+    texto: Prancha de marcenaria do consultório, com plantas, vistas e perspectivas dos móveis sob medida e quadro de especificações
+  - imagem: /src/assets/gineco-p04.webp
+    texto: Prancha com detalhes da mesa de trabalho, perspectivas internas, cortes isométricos dos ambientes e memorial descritivo
