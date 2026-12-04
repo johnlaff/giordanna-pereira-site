@@ -18,15 +18,10 @@
 import type { ImageMetadata } from 'astro';
 import { Picture, getImage } from 'astro:assets';
 import 'photoswipe/style.css';
-import {
-  larguraDaInteira,
-  larguraMaximaDasVariantes,
-  largurasDasVariantes,
-  qualidadeDeImagem,
-  qualidadeSemPerda,
-} from '../imagens';
+import { larguraDaInteira, larguraMaximaDasVariantes, qualidadeSemPerda } from '../imagens';
 import EmBreve from './EmBreve.astro';
 import { porFaixa } from './galeria.linhas';
+import { formatos, variantesDaGaleria } from './variantes';
 
 interface Props {
   imagens: ImageMetadata[];
@@ -110,12 +105,8 @@ const abreEmFaixa = imagens[0] !== undefined && imagens[0].width > imagens[0].he
         aria-describedby={`galeria-imagem-${i + 1}`}
       >
         <Picture
-          src={imagem}
-          width={Math.min(imagem.width, larguraMaximaDasVariantes)}
-          widths={largurasDasVariantes(imagem.width)}
-          formats={['avif']}
-          fallbackFormat="webp"
-          quality={qualidadeDeImagem}
+          {...variantesDaGaleria(imagem)}
+          {...formatos}
           sizes={i === 0 && abreEmFaixa ? LARGURA_TOTAL : METADE}
           id={`galeria-imagem-${i + 1}`}
           alt={textosAlternativos[i]}

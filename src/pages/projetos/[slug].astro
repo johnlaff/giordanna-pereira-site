@@ -4,6 +4,7 @@ import { dadosDoProjeto } from '../../compartilhamento/dados-estruturados';
 import Compartilhe from '../../components/Compartilhe.astro';
 import Ficha from '../../components/Ficha.astro';
 import Galeria from '../../components/Galeria.astro';
+import { arquivoDoImg, variantesDaGaleria } from '../../components/variantes';
 import { ordenarProjetos, textosDaGaleria, vizinhosNaOrdem } from '../../content.schema';
 import Base from '../../layouts/Base.astro';
 import { rotaDoProjeto } from '../../rotas';
@@ -22,6 +23,12 @@ if (Astro.site === undefined)
   throw new Error('sem `site` em astro.config.ts, o JSON-LD não tem URL');
 const rota = rotaDoProjeto(projeto.id);
 const textosAlternativos = textosDaGaleria(projeto.data, (imagem) => imagem.src);
+const imagensDaGaleria = await Promise.all(
+  galeria.map(async (imagem, i) => ({
+    caminho: await arquivoDoImg(variantesDaGaleria(imagem)),
+    textoAlternativo: textosAlternativos[i]!,
+  })),
+);
 ---
 
 <Base
@@ -29,7 +36,7 @@ const textosAlternativos = textosDaGaleria(projeto.data, (imagem) => imagem.src)
   descricao={descricao}
   secao="projetos"
   rota={rota}
-  dadosEstruturados={dadosDoProjeto(projeto.id, projeto.data, Astro.site)}
+  dadosEstruturados={dadosDoProjeto(projeto.id, projeto.data, Astro.site, imagensDaGaleria)}
 >
   <div class="shell">
     <div class="page-head">

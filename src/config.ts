@@ -20,10 +20,14 @@ export const site = {
   url: 'https://giordannapereira.arq.br',
 } as const;
 
+/** O número do registro dela no CAU, que o rodapé mostra e os dados estruturados citam. */
+const registroNoCau = 'A333733-2';
+
 /** Marca em texto (nome + CAU) até o logo definitivo existir. */
 export const marca = {
   nome: 'Giordanna Pereira',
-  cau: 'CAU nº A333733-2',
+  cau: `CAU nº ${registroNoCau}`,
+  registroNoCau,
   area: 'Arquitetura',
 } as const;
 

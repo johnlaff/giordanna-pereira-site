@@ -7,7 +7,7 @@ import { pathToFileURL } from 'node:url';
 import { caminhoDoCartao, cartoesDoSite } from '../../src/compartilhamento/cartoes.ts';
 import { lerProjetos } from '../../src/compartilhamento/integracao.ts';
 import {
-  dadosDaPessoa,
+  dadosDoPerfil,
   dadosDoProjeto,
   dadosDoWebSite,
   jsonLd,
@@ -101,9 +101,17 @@ test('a home abre com o hero e o contato com a chamada da página', () => {
   assert.equal(contato?.titulo, 'Tem um projeto para tirar do\u00a0papel?');
 });
 
-test('a home descreve Giordanna como Person, com os perfis dela e a cidade', () => {
-  const pessoa = dadosDaPessoa(site);
-  assert.deepEqual(errosDeJsonLd(pessoa), []);
+const retrato = {
+  caminho: '/_astro/retrato-cv.abc_123.webp',
+  textoAlternativo: 'Retrato de Giordanna Pereira com capacete de obra',
+};
+
+test('a home é a ProfilePage de Giordanna, a Person com os perfis dela e a cidade', () => {
+  const perfil = dadosDoPerfil(site, retrato);
+  assert.deepEqual(errosDeJsonLd(perfil), []);
+  assert.equal(perfil['@type'], 'ProfilePage');
+  assert.equal(perfil.url, 'https://giordannapereira.arq.br/');
+  const pessoa = perfil.mainEntity;
   assert.equal(pessoa['@type'], 'Person');
   assert.equal(pessoa.name, 'Giordanna Pereira');
   assert.equal(pessoa.url, 'https://giordannapereira.arq.br/');
@@ -113,11 +121,11 @@ test('a home descreve Giordanna como Person, com os perfis dela e a cidade', () 
     'https://www.instagram.com/giordannapb',
   ]);
   assert.equal(pessoa.address.addressLocality, 'Uberlândia');
-  assert.equal(pessoa.identifier, 'CAU nº A333733-2');
+  assert.equal('identifier' in pessoa, false, 'o número do CAU vai no registro profissional');
 });
 
 test('a Person diz onde ela atende, onde estudou e do que trabalha', () => {
-  const pessoa = dadosDaPessoa(site);
+  const pessoa = dadosDoPerfil(site, retrato).mainEntity;
   assert.deepEqual(
     pessoa.workLocation.map(({ name }) => name),
     ['Uberlândia, MG', 'Araxá, MG'],
@@ -130,6 +138,28 @@ test('a Person diz onde ela atende, onde estudou e do que trabalha', () => {
   // A descrição é o que o buscador pode citar: a cidade e o alcance nacional, juntos.
   assert.match(pessoa.description, /Uberlândia/);
   assert.match(pessoa.description, /todo o Brasil/);
+});
+
+test('a Person mostra o retrato do Sobre e o registro profissional no CAU', () => {
+  const pessoa = dadosDoPerfil(site, retrato).mainEntity;
+  assert.deepEqual(pessoa.image, {
+    '@type': 'ImageObject',
+    contentUrl: 'https://giordannapereira.arq.br/_astro/retrato-cv.abc_123.webp',
+    caption: 'Retrato de Giordanna Pereira com capacete de obra',
+  });
+  // O número é o do rodapé; quem registra arquitetos e urbanistas no Brasil é o CAU.
+  assert.deepEqual(pessoa.hasCredential, {
+    '@type': 'EducationalOccupationalCredential',
+    name: 'Registro no Conselho de Arquitetura e Urbanismo',
+    credentialCategory: 'Registro profissional',
+    identifier: 'A333733-2',
+    recognizedBy: {
+      '@type': 'Organization',
+      name: 'Conselho de Arquitetura e Urbanismo do Brasil',
+      alternateName: 'CAU/BR',
+      url: 'https://caubr.gov.br/',
+    },
+  });
 });
 
 test('a home descreve o site como WebSite, com o nome que o Google mostra', () => {
@@ -149,22 +179,50 @@ const campos = {
   equipe: 'Escritório Jaspe',
 };
 
-test('cada Projeto é um CreativeWork, com a Ficha técnica e o Cartão como imagem', () => {
-  const obra = dadosDoProjeto('edificio-vitalis', campos, site);
+test('cada Projeto é um CreativeWork, com a Ficha técnica e as imagens da Galeria', () => {
+  const obra = dadosDoProjeto('edificio-vitalis', campos, site, [
+    { caminho: '/_astro/hero.abc_1.webp', textoAlternativo: 'Fachada curva com brises de madeira' },
+    { caminho: '/_astro/vitalis-d07.def_2.webp', textoAlternativo: 'Recepção com balcão curvo' },
+  ]);
   assert.deepEqual(errosDeJsonLd(obra), []);
   assert.equal(obra['@type'], 'CreativeWork');
   assert.equal(obra.name, 'Edifício Vitalis');
   assert.equal(obra.genre, 'Comercial · Bem-estar');
   assert.equal(obra.url, 'https://giordannapereira.arq.br/projetos/edificio-vitalis');
-  assert.equal(obra.image, 'https://giordannapereira.arq.br/og/projetos/edificio-vitalis.jpg');
+  // Na ordem da Galeria, cada uma com o Texto alternativo dela no `caption`.
+  assert.deepEqual(obra.image, [
+    {
+      '@type': 'ImageObject',
+      contentUrl: 'https://giordannapereira.arq.br/_astro/hero.abc_1.webp',
+      caption: 'Fachada curva com brises de madeira',
+    },
+    {
+      '@type': 'ImageObject',
+      contentUrl: 'https://giordannapereira.arq.br/_astro/vitalis-d07.def_2.webp',
+      caption: 'Recepção com balcão curvo',
+    },
+  ]);
   assert.equal(obra.creditText, 'Escritório Jaspe');
   assert.equal(obra.dateCreated, '2025');
   assert.deepEqual(obra.locationCreated, { '@type': 'Place', name: 'Uberlândia · MG' });
 });
 
+test('o WebSite e cada Projeto citam Giordanna pelo mesmo @id da ProfilePage', () => {
+  const id = dadosDoPerfil(site, retrato).mainEntity['@id'];
+  assert.equal(id, 'https://giordannapereira.arq.br/#giordanna');
+  assert.equal(dadosDoWebSite(site).publisher['@id'], id);
+  assert.equal(dadosDoProjeto('x', campos, site, []).contributor['@id'], id);
+});
+
+test('o Projeto Em breve, sem Galeria, tem o Cartão como imagem', () => {
+  const obra = dadosDoProjeto('edificio-vitalis', campos, site, []);
+  assert.equal(obra.image, 'https://giordannapereira.arq.br/og/projetos/edificio-vitalis.jpg');
+  assert.deepEqual(errosDeJsonLd(obra), []);
+});
+
 test('um Ano que não começa por um ano fica fora do dateCreated', () => {
   // O Ano é texto livre no CMS; o schema.org só aceita data ISO nesse campo.
-  const obra = dadosDoProjeto('x', { ...campos, ano: 'em andamento' }, site);
+  const obra = dadosDoProjeto('x', { ...campos, ano: 'em andamento' }, site, []);
   assert.equal('dateCreated' in obra, false);
   assert.deepEqual(errosDeJsonLd(obra), []);
 });
@@ -179,6 +237,17 @@ test('o validador reprova propriedade que o schema.org não tem e URL relativa',
     errosDeJsonLd({ '@context': 'https://schema.org', '@type': 'CreativeWork', url: '/projetos' }),
     [],
   );
+  // `image` aceita URL ou ImageObject, mas o ImageObject continua conferido por dentro.
+  const comImagem = (image: unknown) =>
+    errosDeJsonLd({ '@context': 'https://schema.org', '@type': 'CreativeWork', image });
+  assert.deepEqual(comImagem('https://giordannapereira.arq.br/a.webp'), []);
+  assert.deepEqual(
+    comImagem({ '@type': 'ImageObject', contentUrl: 'https://giordannapereira.arq.br/a.webp' }),
+    [],
+  );
+  assert.notDeepEqual(comImagem({ '@type': 'ImageObject', contentUrl: '/a.webp' }), []);
+  assert.notDeepEqual(comImagem({ '@type': 'ImageObject', legenda: 'Fachada' }), []);
+  assert.notDeepEqual(comImagem(42), []);
 });
 
 test('o JSON-LD vai para a página sem abrir brecha para fechar o script', () => {

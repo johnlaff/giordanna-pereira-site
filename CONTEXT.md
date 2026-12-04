@@ -23,7 +23,7 @@ A lista ordenada de imagens de um Projeto. Renders vêm primeiro; pranchas, por 
 _Avoid_: gallery, fotos, álbum
 
 **Texto alternativo**:
-O que uma imagem da Galeria mostra, numa frase, para quem usa leitor de tela e para a busca de imagens. A Giordanna o escreve no CMS, numa lista à parte da Galeria que liga cada texto à sua imagem; a imagem sem texto é nomeada pelo título do Projeto e pela posição, e o texto de uma imagem que saiu da Galeria fica sem efeito.
+O que uma imagem da Galeria mostra, numa frase, para quem usa leitor de tela e para a busca de imagens. A Giordanna o escreve no CMS, numa lista à parte da Galeria que liga cada texto à sua imagem; a imagem sem texto é nomeada pelo título do Projeto e pela posição, e o texto de uma imagem que saiu da Galeria fica sem efeito. O retrato do Sobre também tem o seu, fixo no código. Os dados estruturados levam o Texto alternativo de cada imagem que citam.
 _Avoid_: alt, legenda, descrição da imagem
 
 **Abertura**:

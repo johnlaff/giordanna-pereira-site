@@ -13,12 +13,16 @@ import { rota404, rotas } from './rotas.ts';
 /** As rotas da suíte, menos a que existe para dar 404. */
 const PUBLICAS = rotas.filter((rota) => rota !== rota404);
 
+/** O valor de um atributo como o leitor o entende, sem os escapes do HTML. */
+const desescapado = (valor: string): string =>
+  valor.replaceAll('&amp;', '&').replaceAll('&#39;', "'").replaceAll('&quot;', '"');
+
 const meta = (html: string, chave: string): string | undefined => {
   const tag = [...html.matchAll(/<meta\b[^>]*>/g)]
     .map(([t]) => t)
     .find((t) => t.includes(`property="${chave}"`) || t.includes(`name="${chave}"`));
   const conteudo = tag === undefined ? undefined : /content="([^"]*)"/.exec(tag)?.[1];
-  return conteudo?.replaceAll('&amp;', '&').replaceAll('&#39;', "'").replaceAll('&quot;', '"');
+  return conteudo === undefined ? undefined : desescapado(conteudo);
 };
 
 /** O `href` de todo `<link rel="canonical">` da página. */
@@ -37,6 +41,32 @@ const jsonLds = (html: string): unknown[] =>
   [...html.matchAll(/<script type="application\/ld\+json">([^<]*)<\/script>/g)].map(([, j]) =>
     JSON.parse(j ?? ''),
   );
+
+/** O texto alternativo do `<img>` cujo `src` é o arquivo dado. */
+const altDoImg = (html: string, caminho: string): string | undefined => {
+  const tag = [...html.matchAll(/<img\b[^>]*>/g)]
+    .map(([t]) => t)
+    .find((t) => t.includes(` src="${caminho}"`));
+  const alt = tag === undefined ? undefined : /\salt="([^"]*)"/.exec(tag)?.[1];
+  return alt === undefined ? undefined : desescapado(alt);
+};
+
+/** Os arquivos de imagem que a página mostra: o `src` e cada candidato do `srcset` de todo `<img>`. */
+const imagensDaPagina = (html: string): string[] =>
+  [...html.matchAll(/<img\b[^>]*>/g)].flatMap(([tag]) => [
+    /\ssrc="([^"]*)"/.exec(tag)?.[1] ?? '',
+    ...(/\ssrcset="([^"]*)"/.exec(tag)?.[1] ?? '')
+      .split(',')
+      .map((candidato) => candidato.trim().split(/\s+/)[0] ?? ''),
+  ]);
+
+/** O Texto alternativo de cada imagem da Galeria, na ordem da página. */
+const textosAlternativosDaGaleria = (html: string): string[] =>
+  [...html.matchAll(/<img\b[^>]*\sid="galeria-imagem-\d+"[^>]*>/g)].map(([tag]) =>
+    desescapado(/\salt="([^"]*)"/.exec(tag)?.[1] ?? ''),
+  );
+
+type ImagemCitada = { contentUrl: string; caption: string };
 
 /** Largura e altura de um JPEG, lidas do cabeçalho do quadro (marcador SOF). */
 const medidasDoJpeg = (bytes: Buffer) => {
@@ -153,10 +183,18 @@ for (const projeto of projetos.filter((p) => !temCapa(p))) {
 }
 
 test('a home descreve Giordanna e o site em JSON-LD válido', async ({ request }) => {
-  const [pessoa, website, ...outros] = jsonLds(await pagina(request, '/'));
+  const html = await pagina(request, '/');
+  const [perfil, website, ...outros] = jsonLds(html);
   expect(outros).toEqual([]);
-  expect(errosDeJsonLd(pessoa)).toEqual([]);
-  expect(pessoa).toMatchObject({ '@type': 'Person', name: 'Giordanna Pereira' });
+  expect(errosDeJsonLd(perfil)).toEqual([]);
+  expect(perfil).toMatchObject({
+    '@type': 'ProfilePage',
+    mainEntity: { '@type': 'Person', name: 'Giordanna Pereira' },
+  });
+  // O retrato citado é o arquivo que o `<img>` do Sobre mostra, com o mesmo texto alternativo.
+  const retrato = (perfil as { mainEntity: { image: ImagemCitada } }).mainEntity.image;
+  expect(altDoImg(html, new URL(retrato.contentUrl).pathname)).toBe(retrato.caption);
+  expect(retrato.caption).toBe('Retrato de Giordanna Pereira com capacete de obra');
   expect(errosDeJsonLd(website)).toEqual([]);
   expect(website).toMatchObject({
     '@type': 'WebSite',
@@ -176,6 +214,22 @@ for (const { rota, dados } of projetos) {
       genre: dados.tipo,
       url: `https://giordannapereira.arq.br${rota}`,
     });
+  });
+
+  test(`${rota} cita as imagens que a Galeria mostra, com o texto alternativo de cada uma`, async ({
+    request,
+  }) => {
+    const html = await pagina(request, rota);
+    const [obra] = jsonLds(html) as [{ image: string | ImagemCitada[] }];
+    if (dados.galeria.length === 0) {
+      expect(obra.image).toBe(`https://giordannapereira.arq.br/og${rota}.jpg`);
+      return;
+    }
+    const imagens = obra.image as ImagemCitada[];
+    expect(imagens.map(({ caption }) => caption)).toEqual(textosAlternativosDaGaleria(html));
+    // Cada endereço é um arquivo que a página já mostra, e não uma variante a mais no build.
+    const daPagina = imagensDaPagina(html);
+    for (const { contentUrl } of imagens) expect(daPagina).toContain(new URL(contentUrl).pathname);
   });
 }
 
