@@ -67,3 +67,15 @@ test('force push e exclusão de main não têm bypass para ninguém', () => {
   assert.ok(historico.rules.some((regra) => regra.type === 'deletion'));
   assert.deepEqual(historico.bypass_actors, []);
 });
+
+test('o aviso ao IndexNow roda depois de push em main e pode ler os checks do commit', () => {
+  // Sem `checks: read`, a consulta ao check do Workers Builds recebe 403 e nenhum aviso sai.
+  const indexnow = parse(readFileSync('.github/workflows/indexnow.yml', 'utf8'));
+  assert.deepEqual(indexnow.on.push.branches, ['main']);
+  assert.equal(indexnow.permissions.checks, 'read');
+  assert.equal(indexnow.on.pull_request, undefined, 'não é check de PR');
+  assert.equal(indexnow.on.workflow_dispatch.inputs.todas.type, 'boolean');
+  // Numa fila, a corrida que espera leria "antes" só depois do deploy anterior, quando o do
+  // próprio push já pode estar no ar; e o GitHub descarta da fila quem espera, se outro chega.
+  assert.equal(indexnow.concurrency, undefined, 'cada push lê "antes" assim que chega');
+});

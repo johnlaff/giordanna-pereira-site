@@ -1,0 +1,39 @@
+name: IndexNow
+
+# Avisa o Bing, e os outros buscadores do IndexNow, das páginas que cada publicação em main
+# mudou, inclusive as do CMS (ADR 0018). Não é check de PR nem entra no ruleset: roda depois do
+# merge, espera o deploy do Workers Builds e compara o site no ar antes e depois.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      todas:
+        description: 'Avisar todas as URLs do sitemap, sem esperar deploy (primeira vez ou reforma do site)'
+        type: boolean
+        default: false
+
+permissions:
+  checks: read
+  contents: read
+
+# Sem `concurrency`, de propósito: cada corrida lê "antes" segundos depois do próprio push, muito
+# antes do deploy dele. Numa fila, a corrida que espera só leria "antes" depois do deploy
+# anterior, quando o do seu push já podia estar no ar, e o GitHub ainda descarta da fila quem
+# espera se outro push chega. Duas corridas sobrepostas podem repetir uma URL, o que não faz
+# mal; perder uma mudança faria.
+
+jobs:
+  avisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # O script não usa dependência nenhuma: só o Node da .node-version, que roda TypeScript.
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+      - run: node scripts/indexnow.ts
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          INDEXNOW_TODAS: ${{ inputs.todas || false }}

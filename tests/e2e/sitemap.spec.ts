@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { caminhoDaChave, chaveIndexNow } from '../../src/indexnow.ts';
 import { projetos } from './projetos.ts';
 
 const ESPERADAS = ['/', '/projetos', ...projetos.map(({ rota }) => rota), '/contato'];
@@ -33,4 +34,12 @@ test('o robots.txt libera o site e aponta para o sitemap', async ({ request }) =
   expect(texto).toMatch(/^Allow: \/$/m);
   const [, url] = /^Sitemap: (.+)$/m.exec(texto) ?? [];
   expect(new URL(url ?? '').pathname).toBe('/sitemap.xml');
+});
+
+test('a chave do IndexNow está na raiz, em texto puro', async ({ request }) => {
+  // O buscador só aceita o aviso do IndexNow se ler em /<chave>.txt exatamente a chave enviada.
+  const resposta = await request.get(caminhoDaChave, { maxRedirects: 0 });
+  expect(resposta.status()).toBe(200);
+  expect(resposta.headers()['content-type']).toContain('text/plain');
+  expect((await resposta.text()).trim()).toBe(chaveIndexNow);
 });

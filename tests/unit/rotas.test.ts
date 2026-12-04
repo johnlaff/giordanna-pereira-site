@@ -1,6 +1,13 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { prefetchDe, robotsDe, rotasPendentes, rotasPublicas, sitemapDe } from '../../src/rotas.ts';
+import {
+  prefetchDe,
+  robotsDe,
+  rotasPendentes,
+  rotasPublicas,
+  sitemapDe,
+  urlsDoSitemap,
+} from '../../src/rotas.ts';
 
 const site = new URL('https://giordannapereira.arq.br');
 const locs = (xml: string) => [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => url ?? '');
@@ -56,4 +63,13 @@ test('nenhuma rota pendente já está publicada', () => {
 test('com a página de contato no ar, nenhum link da navegação fica fora do prefetch', () => {
   assert.deepEqual(rotasPendentes, []);
   for (const rota of ['/', '/projetos', '/contato']) assert.equal(prefetchDe(rota), undefined);
+});
+
+test('quem lê o sitemap recebe as URLs que ele publicou, com os caracteres reservados de volta', () => {
+  // É assim que o aviso ao IndexNow descobre as páginas do site no ar (ADR 0018).
+  const rotas = [...rotasPublicas(['edificio-vitalis']), '/projetos/casa-a&b'];
+  assert.deepEqual(
+    urlsDoSitemap(sitemapDe(rotas, site)),
+    rotas.map((rota) => new URL(rota, site).href),
+  );
 });
