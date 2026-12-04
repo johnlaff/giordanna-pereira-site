@@ -30,11 +30,13 @@ import { porFaixa } from './galeria.linhas';
 
 interface Props {
   imagens: ImageMetadata[];
-  /** Nome do Projeto, usado no texto alternativo de cada imagem e na legenda do lightbox. */
+  /** O Texto alternativo de cada imagem, na mesma ordem (`textosDaGaleria`). */
+  textosAlternativos: string[];
+  /** Nome do Projeto, usado na legenda do lightbox. */
   titulo: string;
 }
 
-const { imagens, titulo } = Astro.props;
+const { imagens, textosAlternativos, titulo } = Astro.props;
 
 /**
  * A Abertura carrega de imediato — é a imagem que mede o carregamento da página — e as demais
@@ -92,6 +94,8 @@ const abreEmFaixa = imagens[0] !== undefined && imagens[0].width > imagens[0].he
     Toque numa imagem para abrir e ampliar
   </p>
 )}
+{/* O rótulo de cada botão diz o que ele faz, e a descrição, o que a imagem mostra: sem ela,
+  o rótulo esconderia do leitor de tela o texto alternativo da imagem dentro do botão. */}
 {imagens.length > 0 ? (
   <div class="gal" data-titulo={titulo}>
     {imagens.map((imagem, i) => (
@@ -103,6 +107,7 @@ const abreEmFaixa = imagens[0] !== undefined && imagens[0].width > imagens[0].he
         data-largura={inteiras[i]!.largura}
         data-altura={inteiras[i]!.altura}
         aria-label={`Abrir imagem ${i + 1} de ${imagens.length} em tela cheia`}
+        aria-describedby={`galeria-imagem-${i + 1}`}
       >
         <Picture
           src={imagem}
@@ -112,7 +117,8 @@ const abreEmFaixa = imagens[0] !== undefined && imagens[0].width > imagens[0].he
           fallbackFormat="webp"
           quality={qualidadeDeImagem}
           sizes={i === 0 && abreEmFaixa ? LARGURA_TOTAL : METADE}
-          alt={`${titulo} — imagem ${i + 1}`}
+          id={`galeria-imagem-${i + 1}`}
+          alt={textosAlternativos[i]}
           loading={i === 0 && abreEmFaixa ? 'eager' : 'lazy'}
           decoding="async"
           fetchpriority={i === 0 && abreEmFaixa ? 'high' : undefined}

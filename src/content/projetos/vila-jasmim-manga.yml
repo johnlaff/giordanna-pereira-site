@@ -38,3 +38,50 @@ galeria:
   - ../../assets/vila-p08.webp
   - ../../assets/vila-b01.webp
   - ../../assets/vila-b02.webp
+textosAlternativos:
+  - imagem: /src/assets/vila-r01.webp
+    texto: Vista aérea do conjunto habitacional com coberturas de placas solares e jardins, árvore no pátio e cidade ao fundo
+  - imagem: /src/assets/vila-r02.webp
+    texto: Bloco de apartamentos com esquadrias roxas, árvore de copa vermelha, placa com o nome do conjunto e estacionamento
+  - imagem: /src/assets/vila-r03.webp
+    texto: Térreo livre com redes, pufes roxos e poltronas sob o bloco de esquadrias verdes, com canteiro florido à frente
+  - imagem: /src/assets/vila-r04.webp
+    texto: Varanda de circulação com pilares laranja e guarda-corpo de grade, voltada para o bloco de esquadrias amarelas
+  - imagem: /src/assets/vila-r05.webp
+    texto: Calçada com piso tátil sob árvores, lixeiras de coleta seletiva, parquinho e moradores na praça interna
+  - imagem: /src/assets/vila-r06.webp
+    texto: Pátio interno entre blocos de cobogós verdes e laranja, com caminho de pedrisco e faixa de piso tátil
+  - imagem: /src/assets/vila-r07.webp
+    texto: Área de convivência no térreo, com deck de madeira, poltronas amarelas, pufes roxos e rede
+  - imagem: /src/assets/vila-r08.webp
+    texto: Fachadas de cobogós laranja e roxos e janelas de madeira, vistas de baixo entre dois blocos
+  - imagem: /src/assets/vila-r09.webp
+    texto: Vista aérea do bloco de esquadrias laranja e da cobertura-jardim com árvore, horta e área de lazer
+  - imagem: /src/assets/vila-r10.webp
+    texto: Praça interna com bancos curvos de concreto, árvores, parquinho e aparelhos de ginástica entre os blocos
+  - imagem: /src/assets/vila-r11.webp
+    texto: Praça com canteiros, árvores, bicicletário e crianças brincando, cercada por calçada com piso tátil
+  - imagem: /src/assets/vila-r12.webp
+    texto: Passagem entre os blocos com piso tátil, varandas de grade, janelas laranja e cobogós verdes ao fundo
+  - imagem: /src/assets/vila-r13.webp
+    texto: Praça sombreada com árvore, banco curvo de concreto, escultura em forma de semente e blocos ao redor
+  - imagem: /src/assets/vila-p01.webp
+    texto: Prancha de apresentação do conjunto, com texto do conceito, mapas de situação e estudo de volumes
+  - imagem: /src/assets/vila-p02.webp
+    texto: Planta humanizada do térreo, com os blocos, praças circulares, estacionamento e legenda dos pisos
+  - imagem: /src/assets/vila-p03.webp
+    texto: Planta humanizada do pavimento tipo, com os apartamentos, circulações e legenda dos pisos
+  - imagem: /src/assets/vila-p04.webp
+    texto: Planta de cobertura e paisagismo, com placas solares, jardins nas lajes, horta e paleta de cores e espécies
+  - imagem: /src/assets/vila-p05.webp
+    texto: Prancha das habitações verticais e térreas, com plantas e perspectivas isométricas de cada tipologia
+  - imagem: /src/assets/vila-p06.webp
+    texto: Prancha com duas elevações coloridas dos blocos, árvores e caixas d'água na cobertura
+  - imagem: /src/assets/vila-p07.webp
+    texto: Elevações coloridas do conjunto, com os blocos de quatro pavimentos, as varandas e a vegetação
+  - imagem: /src/assets/vila-p08.webp
+    texto: Prancha com dois cortes longitudinais do conjunto, mostrando os pavimentos e as estruturas
+  - imagem: /src/assets/vila-b01.webp
+    texto: Prancha de apresentação com o título do projeto, perspectiva aérea, elevação, implantação, corte e tipologias das habitações
+  - imagem: /src/assets/vila-b02.webp
+    texto: Painel de paisagismo do conjunto, com perspectiva da praça, planta, quadro de espécies e elevação

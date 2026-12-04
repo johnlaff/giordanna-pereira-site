@@ -33,3 +33,40 @@ galeria:
   - ../../assets/ubs-p02.webp
   - ../../assets/ubs-p03.webp
   - ../../assets/ubs-p04.webp
+textosAlternativos:
+  - imagem: /src/assets/ubs-r04.webp
+    texto: Espera da unidade de saúde com longarinas metálicas, fachada de vidro e vista para o pátio ajardinado
+  - imagem: /src/assets/ubs-r01.webp
+    texto: Acesso coberto da unidade com pilares em V, muro de cobogós vermelhos, bancos de concreto e árvores
+  - imagem: /src/assets/ubs-r02.webp
+    texto: Fachada principal com o letreiro da unidade na marquise, muro de cobogós vermelhos e entrada envidraçada
+  - imagem: /src/assets/ubs-r07.webp
+    texto: Fachada da unidade vista do estacionamento, com muro de cobogós vermelhos, árvores e entrada com letreiro
+  - imagem: /src/assets/ubs-r08.webp
+    texto: Lateral da unidade vista da rua, com muro vermelho, árvores, calçada larga e portão de grade
+  - imagem: /src/assets/ubs-r09.webp
+    texto: Caminho de pedra até a passagem coberta entre o muro de cobogós vermelhos e a parede branca da unidade
+  - imagem: /src/assets/ubs-r10.webp
+    texto: Estacionamento diante da unidade, com o muro vermelho, árvores e a entrada ao fundo
+  - imagem: /src/assets/ubs-r15.webp
+    texto: Jardim com caminho sinuoso de pedra e árvores diante das alas brancas e do muro vermelho da unidade
+  - imagem: /src/assets/ubs-r13.webp
+    texto: Pátio central com caminhos, bancos de concreto, canteiros floridos e árvores entre as alas da unidade
+  - imagem: /src/assets/ubs-r05.webp
+    texto: Pátio ajardinado visto da circulação envidraçada, com árvore, forração verde e flores brancas
+  - imagem: /src/assets/ubs-r03.webp
+    texto: Recepção e espera com longarinas, balcão de atendimento, portas dos consultórios e paredes de madeira clara
+  - imagem: /src/assets/ubs-r06.webp
+    texto: Espera com longarinas diante do balcão de atendimento, com a circulação envidraçada voltada para o pátio
+  - imagem: /src/assets/ubs-r12.webp
+    texto: Espera junto à fachada de vidro, com longarinas e vista para o pátio arborizado
+  - imagem: /src/assets/ubs-r14.webp
+    texto: Perspectiva aérea da unidade em forma de U em volta do pátio arborizado, com estacionamento e muro vermelho
+  - imagem: /src/assets/ubs-p01.webp
+    texto: Prancha com memorial justificativo, estratégias de conforto, programa de necessidades, implantação e planta
+  - imagem: /src/assets/ubs-p02.webp
+    texto: Planta baixa do térreo da unidade, com consultórios, circulações e pátios, e quadros de esquadrias e materiais
+  - imagem: /src/assets/ubs-p03.webp
+    texto: Planta de cobertura da unidade com a indicação dos telhados e três perspectivas externas
+  - imagem: /src/assets/ubs-p04.webp
+    texto: Prancha com cortes AA e BB, três elevações da unidade e perspectivas internas e do pátio

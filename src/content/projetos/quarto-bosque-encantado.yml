@@ -28,3 +28,36 @@ galeria:
   - /src/assets/wg-int-bosque-encantado-r01-15.webp
   - /src/assets/wg-int-bosque-encantado-r01-16.webp
   - /src/assets/wg-int-bosque-encantado-r01-17.webp
+textosAlternativos:
+  - imagem: /src/assets/001.webp
+    texto: Quarto infantil com cama-casinha de madeira clara, painel floral em aquarela rosa, varal de luzes e tapete redondo
+  - imagem: /src/assets/002.webp
+    texto: Estante de livros com frentes expositoras, cortina clara na janela e cama-casinha junto ao painel floral
+  - imagem: /src/assets/003.webp
+    texto: Guarda-roupa rosa-claro com portas de palhinha e gavetas, cadeira infantil de orelhas e tapete redondo
+  - imagem: /src/assets/004.webp
+    texto: Parede com porta de madeira escura, mesinha infantil, cabideiro de pinos e mochila de abelhinha pendurada
+  - imagem: /src/assets/wg-int-bosque-encantado-r01-06.webp
+    texto: Planta de layout do quarto com cama-casinha, guarda-roupa, mesinha e tapete, e a indicação de cada móvel
+  - imagem: /src/assets/wg-int-bosque-encantado-r01-07.webp
+    texto: Prancha com planta baixa cotada, planta de revestimentos e amostras dos materiais e cores do quarto
+  - imagem: /src/assets/wg-int-bosque-encantado-r01-08.webp
+    texto: Plantas de forro e de luminotécnica do quarto, com detalhe da tabica e legenda das luminárias
+  - imagem: /src/assets/wg-int-bosque-encantado-r01-09.webp
+    texto: Vistas cotadas das paredes da porta e do guarda-roupa, com indicação dos acabamentos
+  - imagem: /src/assets/wg-int-bosque-encantado-r01-10.webp
+    texto: Vistas cotadas das paredes da cama-casinha e da janela, com painel floral, prateleiras e cortina
+  - imagem: /src/assets/wg-int-bosque-encantado-r01-11.webp
+    texto: 'Detalhamento do painel floral da cabeceira: perspectiva isométrica, planta e vistas cotadas'
+  - imagem: /src/assets/wg-int-bosque-encantado-r01-12.webp
+    texto: 'Detalhamento das prateleiras de livros: vistas frontal, lateral e superior e perspectiva isométrica'
+  - imagem: /src/assets/wg-int-bosque-encantado-r01-13.webp
+    texto: 'Detalhamento da mesinha infantil com cadeira de orelhas: perspectiva isométrica e vistas cotadas'
+  - imagem: /src/assets/wg-int-bosque-encantado-r01-14.webp
+    texto: Perspectivas isométricas do guarda-roupa de portas de palhinha, com indicação dos materiais e puxadores
+  - imagem: /src/assets/wg-int-bosque-encantado-r01-15.webp
+    texto: 'Detalhamento do guarda-roupa: vista superior, planta baixa e vistas laterais com prateleiras e gavetas'
+  - imagem: /src/assets/wg-int-bosque-encantado-r01-16.webp
+    texto: 'Detalhamento da cama-casinha: perspectiva isométrica e vistas superior, lateral e inferior cotadas'
+  - imagem: /src/assets/wg-int-bosque-encantado-r01-17.webp
+    texto: 'Detalhamento da cama auxiliar com rodízios: perspectiva isométrica, vistas e detalhe do puxador'

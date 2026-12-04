@@ -56,3 +56,84 @@ galeria:
   - /src/assets/014-hl06-ap3qtp-it-pe-014-vis-r01-1.webp
   - /src/assets/015-hl06-ap3qtp-it-pe-015-vis-r01-1.webp
   - /src/assets/016-hl06-ap3qtp-it-pe-016-vis-r01-1.webp
+textosAlternativos:
+  - imagem: /src/assets/captura-de-tela-2026-09-27-143413.webp
+    texto: Sala com painel de TV em pedra clara, estante de nichos iluminados com vasos de cerâmica, banco de madeira e poltrona
+  - imagem: /src/assets/captura-de-tela-2026-09-27-143419.webp
+    texto: Sala de estar com sofá e poltrona de corda, mesas de centro redondas, cortina em degradê azul e ventilador de teto
+  - imagem: /src/assets/captura-de-tela-2026-09-27-143425.webp
+    texto: Sala integrada com sofá de almofadas azuis, cacto junto ao painel de pedra, copa e mesa de jantar redonda ao fundo
+  - imagem: /src/assets/captura-de-tela-2026-09-27-143433.webp
+    texto: Copa com bancada, frigobar, cafeteira, prateleiras iluminadas sobre parede de pedra e mesa redonda com cadeiras azuis
+  - imagem: /src/assets/captura-de-tela-2026-09-27-143441.webp
+    texto: Painel de TV em pedra clara entre estantes de nichos com vasos de cerâmica, cacto e cortina em degradê azul
+  - imagem: /src/assets/captura-de-tela-2026-09-27-143447.webp
+    texto: Quarto de casal com cabeceira de ripas azuis, escultura de corais na parede, poltrona de corda e varanda com rede
+  - imagem: /src/assets/captura-de-tela-2026-09-27-143453.webp
+    texto: Cama de casal com cabeceira de ripas azuis, almofadas azuis, pendentes de palha e escultura de corais
+  - imagem: /src/assets/captura-de-tela-2026-09-27-143501.webp
+    texto: Quarto com escrivaninha de madeira clara, cadeira, TV na parede, espelho de topo arredondado e closet ao fundo
+  - imagem: /src/assets/captura-de-tela-2026-09-27-143507.webp
+    texto: Duas camas lado a lado com cabeceira contínua de ripas azuis, pendentes e porta de vidro para a varanda
+  - imagem: /src/assets/captura-de-tela-2026-09-27-143515.webp
+    texto: Duas camas com cabeceira de ripas azuis vistas de lado, com espelho oval, escultura de corais e mesa de cabeceira
+  - imagem: /src/assets/captura-de-tela-2026-09-27-143522.webp
+    texto: Escrivaninha com cadeira sob a TV de parede, ventilador de teto, arandelas e porta para o banheiro
+  - imagem: /src/assets/captura-de-tela-2026-09-27-143529.webp
+    texto: Banheiro com bancada clara de cuba embutida, nicho de toalhas, espelho com luz indireta e box de vidro
+  - imagem: /src/assets/captura-de-tela-2026-09-27-143535.webp
+    texto: Bancada de cuba única com espelho iluminado, espelho de aumento, secador de cabelo e prateleira de toalhas
+  - imagem: /src/assets/captura-de-tela-2026-09-27-143542.webp
+    texto: Detalhe da bancada com puxador vazado, torneira cromada, cestinhas de amenidades e secador na parede
+  - imagem: /src/assets/captura-de-tela-2026-09-27-143548.webp
+    texto: Bancada de duas cubas com espelho iluminado ao lado do box de vidro, e toalhas na prateleira inferior
+  - imagem: /src/assets/captura-de-tela-2026-09-27-143556.webp
+    texto: Bancada de duas cubas vista de frente, com espelho de luz indireta, espelho de aumento e toalhas enroladas
+  - imagem: /src/assets/captura-de-tela-2026-09-27-143600.webp
+    texto: Detalhe da bancada de duas cubas, com torneiras cromadas, cestinhas de amenidades e secador de cabelo
+  - imagem: /src/assets/captura-de-tela-2026-09-27-143606.webp
+    texto: Box do chuveiro revestido em porcelanato claro, com ducha, saboneteiras de parede e nicho
+  - imagem: /src/assets/captura-de-tela-2026-09-27-143613.webp
+    texto: Sanitário com bacia, barra de apoio, papeleira e lixeira, em porcelanato claro de piso a teto
+  - imagem: /src/assets/captura-de-tela-2026-09-27-143619.webp
+    texto: Lavabo com cuba de puxador vazado, espelho, toalheiro, prateleira de toalhas e bacia sanitária
+  - imagem: /src/assets/captura-de-tela-2026-09-27-143626.webp
+    texto: Lavabo visto de frente, com cuba suspensa, espelho largo, prateleira de toalhas e bacia sanitária
+  - imagem: /src/assets/captura-de-tela-2026-09-27-143631.webp
+    texto: Detalhe da cuba suspensa do lavabo, com torneira cromada, cestinha, toalheiro e toalhas enroladas
+  - imagem: /src/assets/002-hl06-ap3qtp-aq-pe-002-pla-r01-1.webp
+    texto: Planta baixa técnica da suíte, com sala de jantar e estar, duas suítes, banheiros, lavabos e varandas
+  - imagem: /src/assets/004-hl06-ap3qtp-aq-pe-004-pag-r01-1.webp
+    texto: Planta de paginação de piso da suíte, com as áreas de cada ambiente e quadros de especificação
+  - imagem: /src/assets/005-hl06-ap3qtp-aq-pe-005-pag-r01-1.webp
+    texto: Planta de teto refletido da suíte, com forros, luminárias e legenda dos pontos de iluminação
+  - imagem: /src/assets/006-hl06-ap3qtp-aq-pe-006-phd-r01-1.webp
+    texto: Planta dos pontos hidráulicos da suíte, com banheiros, lavabos e copa e a legenda dos pontos
+  - imagem: /src/assets/007-hl06-ap3qtp-aq-pe-007-pel-r01-1.webp
+    texto: Planta dos pontos elétricos da suíte, com tomadas e interruptores e a legenda dos pontos
+  - imagem: /src/assets/002-hl06-ap3qtp-it-pe-002-pla-r01-1.webp
+    texto: Planta de layout humanizada da suíte, com sala, duas suítes, banheiros e varandas e o mapa das vistas
+  - imagem: /src/assets/005-hl06-ap3qtp-it-pe-005-vis-r01-1.webp
+    texto: Vistas internas cotadas do primeiro banheiro, com bancada, box e porta, e tabela de especificações
+  - imagem: /src/assets/006-hl06-ap3qtp-it-pe-006-vis-r01-1.webp
+    texto: Vistas internas cotadas do primeiro lavabo, com cuba, bacia e porta, e tabela de especificações
+  - imagem: /src/assets/007-hl06-ap3qtp-it-pe-007-vis-r01-1.webp
+    texto: Vistas internas cotadas da primeira suíte, com poltronas, escrivaninha, TV e armário, e tabela de especificações
+  - imagem: /src/assets/008-hl06-ap3qtp-it-pe-008-vis-r01-1.webp
+    texto: Vistas internas cotadas da primeira suíte, com a cabeceira de ripas azuis e as mesas de cabeceira
+  - imagem: /src/assets/009-hl06-ap3qtp-it-pe-009-vis-r01-1.webp
+    texto: Vistas internas cotadas da primeira varanda, com a rede armada entre as paredes
+  - imagem: /src/assets/010-hl06-ap3qtp-it-pe-010-vis-r01-1.webp
+    texto: Vistas internas cotadas do segundo lavabo, com cuba, bacia e porta, e tabela de especificações
+  - imagem: /src/assets/011-hl06-ap3qtp-it-pe-011-vis-r01-1.webp
+    texto: Vistas internas cotadas da sala, com mesa de jantar, pendente, sofá e portas, e tabela de especificações
+  - imagem: /src/assets/012-hl06-ap3qtp-it-pe-012-vis-r01-1.webp
+    texto: Vistas internas cotadas da sala, com o painel de TV em pedra, a copa e a cortina
+  - imagem: /src/assets/013-hl06-ap3qtp-it-pe-013-vis-r01-1.webp
+    texto: Vistas internas cotadas da segunda varanda, com poltronas de corda e mesa lateral
+  - imagem: /src/assets/014-hl06-ap3qtp-it-pe-014-vis-r01-1.webp
+    texto: Vistas internas cotadas do segundo banheiro, com bancada, chuveiro e porta, e tabela de especificações
+  - imagem: /src/assets/015-hl06-ap3qtp-it-pe-015-vis-r01-1.webp
+    texto: Vistas internas cotadas da segunda suíte, com espelho oval, armário e cabeceira de ripas azuis
+  - imagem: /src/assets/016-hl06-ap3qtp-it-pe-016-vis-r01-1.webp
+    texto: Vistas internas cotadas da segunda suíte, com escrivaninha, TV na parede e portas, e tabela de especificações

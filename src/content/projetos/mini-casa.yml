@@ -15,3 +15,14 @@ galeria:
   - /src/assets/cc_minicasa_2026-2.webp
   - /src/assets/cc_minicasa_2026-3.webp
   - /src/assets/cc_minicasa_2026-4.webp
+textosAlternativos:
+  - imagem: /src/assets/loft-render.webp
+    texto: Fachada da casa compacta com pórtico branco, painel de vidro de piso a teto, muros de tijolo aparente e carro vermelho
+  - imagem: /src/assets/cc_minicasa_2026-1.webp
+    texto: Prancha com plantas baixas do térreo, do mezanino e da cobertura, com cotas e quadros de áreas e esquadrias
+  - imagem: /src/assets/cc_minicasa_2026-2.webp
+    texto: Prancha com três cortes da casa, com mezanino, escada e cotas de nível, e detalhe do guarda-corpo
+  - imagem: /src/assets/cc_minicasa_2026-3.webp
+    texto: Prancha com as fachadas frontal, laterais e de fundos e duas perspectivas volumétricas da casa
+  - imagem: /src/assets/cc_minicasa_2026-4.webp
+    texto: Prancha com vistas internas cotadas da sala, da cozinha e do banheiro, com a marcenaria e os revestimentos

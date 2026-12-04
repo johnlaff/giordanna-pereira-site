@@ -36,3 +36,50 @@ galeria:
   - /src/assets/003-hl06-s2conv-aq-pe-003-trat-r00-1.webp
   - /src/assets/004-hl06-s2conv-aq-pe-004-trat-r00-1.webp
   - /src/assets/005-hl06-s2conv-aq-pe-005-trat-r00-1.webp
+textosAlternativos:
+  - imagem: /src/assets/captura-de-tela-2026-09-27-151046.webp
+    texto: Salão do restaurante com estante de cerâmicas e anéis de luz, sofá corrido, nichos em arco e janela de vidro
+  - imagem: /src/assets/captura-de-tela-2026-09-27-151051.webp
+    texto: Sofás e poltronas de couro diante de nichos em arco com cortinas escuras, sob pendentes em disco
+  - imagem: /src/assets/captura-de-tela-2026-09-27-151057.webp
+    texto: Bar com balcão de mármore verde iluminado, banquetas estofadas, taças suspensas e cortina verde no teto
+  - imagem: /src/assets/captura-de-tela-2026-09-27-151104.webp
+    texto: Balcão do bar em mármore verde com veios dourados, prateleira de taças e garrafas e banquetas claras
+  - imagem: /src/assets/captura-de-tela-2026-09-27-151109.webp
+    texto: Salão com mesas redondas, árvore em vaso de barro, adega envidraçada e bar ao fundo sob teto escuro
+  - imagem: /src/assets/captura-de-tela-2026-09-27-151116.webp
+    texto: Salão com mesas redondas de pedra, adega iluminada, bar e sofá corrido junto às paredes de arcos
+  - imagem: /src/assets/captura-de-tela-2026-09-27-151124.webp
+    texto: Área de sofás corridos junto às paredes de arcos com cortinas, mesas de pedra e o bar à esquerda
+  - imagem: /src/assets/captura-de-tela-2026-09-27-151131.webp
+    texto: Mesas redondas de pedra junto à fachada de vidro, árvores em vasos, quadro vermelho e adega
+  - imagem: /src/assets/captura-de-tela-2026-09-27-151137.webp
+    texto: Salão junto à fachada de vidro, com mesas redondas, árvores em vasos, quadro de figura com pizza e luminárias
+  - imagem: /src/assets/captura-de-tela-2026-09-27-151143.webp
+    texto: Estante de madeira com louças em volta de um quadro de figura segurando pizza, árvore em vaso e mesas
+  - imagem: /src/assets/captura-de-tela-2026-09-27-151149.webp
+    texto: Área de sofás com luminárias de barro, quadro de taça de vinho entre adegas envidraçadas e mesas de jantar
+  - imagem: /src/assets/captura-de-tela-2026-09-27-151156.webp
+    texto: Luminária de barro sobre aparador, sofá, árvore em vaso e salão de mesas com adega ao fundo
+  - imagem: /src/assets/captura-de-tela-2026-09-27-151205.webp
+    texto: Sofá em L com mesas de jantar, luminária de barro, quadro entre adegas envidraçadas e árvore em vaso
+  - imagem: /src/assets/captura-de-tela-2026-09-27-151211.webp
+    texto: Mesas de pedra diante do sofá corrido, adegas iluminadas, quadro de taça de vinho e luminárias de barro
+  - imagem: /src/assets/captura-de-tela-2026-09-27-151218.webp
+    texto: Forno de pizza abobadado atrás do balcão de mármore verde, mesas de madeira e luminárias verdes no teto
+  - imagem: /src/assets/captura-de-tela-2026-09-27-151224.webp
+    texto: Cozinha aberta com forno de pizza, prateleira de jarras de barro, balcão de mármore verde e mesas de pedra
+  - imagem: /src/assets/captura-de-tela-2026-09-27-151233.webp
+    texto: Varanda à noite com mesas e luminárias de mesa, poltronas de corda, cobertura de lona e jardim ao fundo
+  - imagem: /src/assets/captura-de-tela-2026-09-27-151240.webp
+    texto: Varanda coberta com mesas iluminadas, luminárias de papel, poltronas e o salão visto pelas portas de vidro
+  - imagem: /src/assets/001-hl06-s2conv-aq-pe-001-trat-r00-1.webp
+    texto: Prancha com planta baixa, layout das mesas, planta de vistas e paginação de piso do restaurante
+  - imagem: /src/assets/002-hl06-s2conv-aq-pe-002-trat-r00-1.webp
+    texto: Prancha com plantas de forro e de demolição e vistas internas com os arcos, e quadro de especificações
+  - imagem: /src/assets/003-hl06-s2conv-aq-pe-003-trat-r00-1.webp
+    texto: Vistas internas cotadas do restaurante, com as portas de vidro e a parede verde dos sofás
+  - imagem: /src/assets/004-hl06-s2conv-aq-pe-004-trat-r00-1.webp
+    texto: Vistas internas cotadas do salão e da varanda, com portas de vidro, painéis e mesas
+  - imagem: /src/assets/005-hl06-s2conv-aq-pe-005-trat-r00-1.webp
+    texto: Vistas internas cotadas do bar e da varanda, com marcenaria, portas e mesas, e quadro de especificações

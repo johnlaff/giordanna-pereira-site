@@ -6,6 +6,7 @@ import {
   capaDe,
   esquemaDeProjeto,
   ordenarProjetos,
+  textosDaGaleria,
   vizinhosNaOrdem,
 } from '../../src/content.schema.ts';
 
@@ -88,6 +89,32 @@ test('Galeria ausente é o mesmo que vazia: o Projeto fica Em breve', async () =
   assert.deepEqual(resultado.data?.galeria, []);
 });
 
+test('o Texto alternativo é opcional, e ausente é o mesmo que nenhum', async () => {
+  const resultado = await esquema.safeParseAsync(projeto);
+  assert.deepEqual(resultado.data?.textosAlternativos, []);
+  const descrito = await validar({
+    textosAlternativos: [
+      { imagem: '../../assets/gineco-r04.webp', texto: 'Sala da médica com mesa branca' },
+    ],
+  });
+  assert.equal(descrito.success, true);
+});
+
+test('cada Texto alternativo aponta para uma imagem que existe e diz alguma coisa', async () => {
+  const com = (item: Record<string, unknown>) => validar({ textosAlternativos: [item] });
+  assert.equal(
+    (await com({ imagem: '../../assets/nao-existe.webp', texto: 'Sala' })).success,
+    false,
+  );
+  assert.equal((await com({ imagem: '../../assets/gineco-r04.webp', texto: '  ' })).success, false);
+  assert.equal((await com({ imagem: '../../assets/gineco-r04.webp' })).success, false);
+  assert.equal((await com({ texto: 'Sala da médica' })).success, false);
+  assert.equal(
+    (await com({ imagem: '../../assets/gineco-r04.webp', texto: '<b>Sala</b>' })).success,
+    false,
+  );
+});
+
 test('a área segue o padrão brasileiro, com milhar em ponto, decimal em vírgula e m²', async () => {
   for (const area of ['5,98 m²', '48 m²', '100 m²', '1.125,54 m²', '9.015,39 m²', '4.000 m²'])
     assert.equal((await validar({ area })).success, true, `${area} deveria passar`);
@@ -161,6 +188,39 @@ test('a Capa é a própria quando definida, e a primeira da Galeria quando não'
 
 test('um Projeto Em breve não tem Capa: nem imagem própria, nem Galeria', () => {
   assert.equal(capaDe({ data: { galeria: [] } }), undefined);
+});
+
+// A Galeria e os Textos alternativos são duas listas: a Giordanna sobe as imagens de uma vez
+// na primeira e descreve cada uma, quando quiser, na segunda. O que as liga é a imagem.
+const comTextos = (galeria: string[], textos: [string, string][]) => ({
+  titulo: 'Mini Casa',
+  galeria: galeria.map((src) => ({ src })),
+  textosAlternativos: textos.map(([src, texto]) => ({ imagem: { src }, texto })),
+});
+const pelaOrigem = ({ src }: { src: string }) => src;
+
+test('cada imagem da Galeria leva o Texto alternativo escrito para ela, na ordem da Galeria', () => {
+  const projeto = comTextos(
+    ['fachada.webp', 'planta.webp'],
+    [
+      ['planta.webp', 'Planta baixa do térreo'],
+      ['fachada.webp', 'Fachada de tijolo aparente'],
+    ],
+  );
+  assert.deepEqual(textosDaGaleria(projeto, pelaOrigem), [
+    'Fachada de tijolo aparente',
+    'Planta baixa do térreo',
+  ]);
+});
+
+test('imagem sem Texto alternativo é nomeada pelo título do Projeto e pela posição', () => {
+  const projeto = comTextos(['fachada.webp', 'planta.webp'], [['planta.webp', 'Planta baixa']]);
+  assert.deepEqual(textosDaGaleria(projeto, pelaOrigem), ['Mini Casa — imagem 1', 'Planta baixa']);
+});
+
+test('o Texto de uma imagem que saiu da Galeria fica sem efeito, e não derruba o build', () => {
+  const projeto = comTextos(['fachada.webp'], [['antiga.webp', 'Uma imagem que saiu']]);
+  assert.deepEqual(textosDaGaleria(projeto, pelaOrigem), ['Mini Casa — imagem 1']);
 });
 
 test('a navegação entre Projetos é circular: o próximo do último é o primeiro', () => {

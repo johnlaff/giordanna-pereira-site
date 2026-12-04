@@ -22,3 +22,14 @@ galeria:
   - ../../assets/banheiro-n02.webp
   - ../../assets/banheiro-n03.webp
   - ../../assets/banheiro-n05.webp
+textosAlternativos:
+  - imagem: /src/assets/banheiro-n04.webp
+    texto: Banheiro com parede de tijolos de vidro iluminada, bancada branca suspensa, espelho de formato orgânico e azulejos terracota
+  - imagem: /src/assets/banheiro-n01.webp
+    texto: Detalhe da cuba esculpida com torneira acobreada, espelhos de formato orgânico, arandelas esféricas e azulejos terracota
+  - imagem: /src/assets/banheiro-n02.webp
+    texto: Vista frontal do banheiro estreito, com paredes e piso em granilite, bancada branca ao fundo, bacia sanitária e teto terracota
+  - imagem: /src/assets/banheiro-n03.webp
+    texto: Bancada branca com duas cubas, dois espelhos de formato orgânico com arandelas esféricas e parede de azulejos terracota
+  - imagem: /src/assets/banheiro-n05.webp
+    texto: Prancha técnica do banheiro com planta baixa, vistas das paredes, detalhes da bancada e do armário e quadro de informações

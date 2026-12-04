@@ -18,3 +18,18 @@ galeria:
   - ../../assets/vv-r06.webp
   - ../../assets/vv-r05.webp
   - ../../assets/vv-p01.webp
+textosAlternativos:
+  - imagem: /src/assets/vv-r01.webp
+    texto: Quatro casas geminadas numeradas, com fachadas vermelhas, telhado de duas águas e vãos abertos entre elas, diante da rua
+  - imagem: /src/assets/vv-r02.webp
+    texto: Fileira de casas geminadas vista em perspectiva, com fachada vermelha, pergolado lateral e pinheiros ao fundo
+  - imagem: /src/assets/vv-r03.webp
+    texto: Detalhe da casa 01, com fachada vermelha de duas janelas e o vão lateral coberto de estrutura aparente
+  - imagem: /src/assets/vv-r04.webp
+    texto: Casas geminadas vistas da esquina, com a casa 04 em primeiro plano, vão lateral coberto e carro estacionado
+  - imagem: /src/assets/vv-r06.webp
+    texto: Vista frontal das quatro casas de telhado de duas águas, com os vãos laterais ainda abertos, postes e pinheiros
+  - imagem: /src/assets/vv-r05.webp
+    texto: Fachada frontal da casa 04, com parede vermelha, duas janelas e o vão lateral sob o telhado de duas águas
+  - imagem: /src/assets/vv-p01.webp
+    texto: Prancha com plantas baixas do térreo e do pavimento superior, corte, volumetrias e perspectiva explodida da casa

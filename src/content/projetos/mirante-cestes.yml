@@ -21,3 +21,24 @@ galeria:
   - /src/assets/ep-_-estudo-preliminar-1.webp
   - /src/assets/ep-_-estudo-preliminar-2.webp
   - /src/assets/ep-_-estudo-preliminar-3.webp
+textosAlternativos:
+  - imagem: /src/assets/01.webp
+    texto: Mirante de vidro e pilares metálicos inclinados à beira do lago da usina, ao pôr do sol, com visitantes dentro
+  - imagem: /src/assets/02.webp
+    texto: Mirante envidraçado na ponta de uma península de terra vermelha, com guarda-corpo de vidro sobre a água
+  - imagem: /src/assets/03.webp
+    texto: Mirante de vidro visto do lago, sobre a margem de terra vermelha cercada de árvores do cerrado
+  - imagem: /src/assets/04.webp
+    texto: Estrutura metálica do mirante com pilares inclinados e cobertura leve, ao pôr do sol, com árvore florida
+  - imagem: /src/assets/05.webp
+    texto: Varanda com guarda-corpo de vidro e pilares de aço escovado, com visitantes olhando painéis expositivos
+  - imagem: /src/assets/06.webp
+    texto: Interior do mirante com forro de madeira, painéis brancos de exposição, poltrona branca e o lago ao fundo
+  - imagem: /src/assets/07.webp
+    texto: Salão envidraçado com painéis de quadros, bancos brancos e visitantes, iluminado pelo pôr do sol sobre o lago
+  - imagem: /src/assets/ep-_-estudo-preliminar-1.webp
+    texto: Prancha do estudo preliminar com planta baixa cotada, planta humanizada junto à água e texto do conceito
+  - imagem: /src/assets/ep-_-estudo-preliminar-2.webp
+    texto: Prancha com os cortes AA e BB do mirante, com cobertura, guarda-corpo de vidro, rampas e cotas
+  - imagem: /src/assets/ep-_-estudo-preliminar-3.webp
+    texto: 'Prancha com as quatro elevações do mirante: laterais, posterior e frontal, com as fachadas de vidro'

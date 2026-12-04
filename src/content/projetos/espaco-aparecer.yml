@@ -41,3 +41,58 @@ galeria:
   - ../../assets/aparecer-r07.webp
   - ../../assets/aparecer-r08.webp
   - ../../assets/aparecer-r09.webp
+textosAlternativos:
+  - imagem: /src/assets/aparecer-r01.webp
+    texto: Praça arborizada com piscina de degraus azuis, sofá de madeira no gramado, ombrelone e caminhos de pedra
+  - imagem: /src/assets/aparecer-r10.webp
+    texto: Caminho de pedra pelo gramado até um pergolado de madeira com poltrona, entre árvores e as edificações
+  - imagem: /src/assets/aparecer-r11.webp
+    texto: Espaço coberto com toldo vermelho, parede de mosaico colorido, cobogós e mesa de madeira junto ao gramado
+  - imagem: /src/assets/aparecer-r12.webp
+    texto: Varanda com pergolado de madeira, piso de pedra, pufes estampados e vista da cidade ao fundo
+  - imagem: /src/assets/aparecer-r13.webp
+    texto: Piso de ladrilho hidráulico colorido diante da fachada com painéis amarelo, rosa e vermelho e arquibancada de degraus
+  - imagem: /src/assets/aparecer-r14.webp
+    texto: Edifício de estrutura metálica preta com terraço de mesas coloridas e área infantil sob a cobertura
+  - imagem: /src/assets/aparecer-r15.webp
+    texto: Edifício branco de dois pavimentos com caixilhos pretos e verdes, mesa externa com ombrelone e árvores
+  - imagem: /src/assets/aparecer-r16.webp
+    texto: Praça de piso claro com borda azul da piscina, lixeiras coloridas e edificações coloridas ao fundo
+  - imagem: /src/assets/aparecer-r17.webp
+    texto: Piscina de degraus azuis em praça de piso claro, cercada de gramado e árvores, com edificações ao fundo
+  - imagem: /src/assets/aparecer-r18.webp
+    texto: Lixeiras de coleta seletiva azul, verde e amarela no gramado junto à piscina, sob a sombra das árvores
+  - imagem: /src/assets/aparecer-r19.webp
+    texto: Sofá de madeira sob ombrelone num círculo de pedra no gramado, ao lado da piscina e das lixeiras coloridas
+  - imagem: /src/assets/aparecer-r20.webp
+    texto: Praça com caminhos de pedra, pergolado de madeira, lixeiras coloridas e edificações de detalhes vermelhos
+  - imagem: /src/assets/aparecer-r21.webp
+    texto: Mesa de madeira com cadeiras sob ombrelone junto à fachada, com o gramado arborizado e a praça ao fundo
+  - imagem: /src/assets/aparecer-r22.webp
+    texto: Balanço de madeira coberto sobre círculo de pedra no gramado, entre árvores e caminhos da praça
+  - imagem: /src/assets/aparecer-r24.webp
+    texto: Caminhos de pedra cruzando o gramado até a piscina, com pergolado de madeira e edificações ao redor
+  - imagem: /src/assets/aparecer-r25.webp
+    texto: Pé de laranja carregado de frutas diante da fachada de vidro, parte do paisagismo produtivo
+  - imagem: /src/assets/aparecer-r26.webp
+    texto: Cozinha com teto laranja, revestimento 3D branco, ladrilhos estampados, mesa redonda verde e sofá laranja
+  - imagem: /src/assets/aparecer-r27.webp
+    texto: Vista de cima da varanda para a praça com mesas coloridas, banco curvo vermelho, árvores e prédios ao longe
+  - imagem: /src/assets/aparecer-r28.webp
+    texto: Cozinha externa coberta com bancada de cubas, balcão laranja e mesas coloridas no terraço ao lado
+  - imagem: /src/assets/aparecer-r02.webp
+    texto: 'Implantação vista de cima: edificações em volta da praça central com piscina, caminhos e árvores'
+  - imagem: /src/assets/aparecer-r03.webp
+    texto: Elevação do conjunto no terreno em declive, com as edificações e as árvores da praça
+  - imagem: /src/assets/aparecer-r04.webp
+    texto: Elevação do conjunto, com edifício branco de dois pavimentos, árvores e edifício de estrutura preta
+  - imagem: /src/assets/aparecer-r05.webp
+    texto: Elevação do conjunto mostrando o desnível do terreno, o edifício de estrutura preta e os volumes térreos
+  - imagem: /src/assets/aparecer-r06.webp
+    texto: Perspectiva aérea do conjunto, com edificações de coberturas escuras e coloridas em volta da praça e da piscina
+  - imagem: /src/assets/aparecer-r07.webp
+    texto: Perspectiva aérea do conjunto visto de outro ângulo, com edifícios brancos, volumes coloridos e a praça arborizada
+  - imagem: /src/assets/aparecer-r08.webp
+    texto: Perspectiva aérea do conjunto com volumes de coberturas coloridas, edifício branco e praça arborizada no centro
+  - imagem: /src/assets/aparecer-r09.webp
+    texto: Perspectiva aérea do conjunto com o edifício de estrutura preta, edifício branco e piscina na praça central
