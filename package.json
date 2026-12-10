@@ -4,9 +4,9 @@
   "version": "0.0.0",
   "private": true,
   "description": "Portfólio de Giordanna Pereira, arquiteta e urbanista",
-  "packageManager": "pnpm@12.22.0",
+  "packageManager": "pnpm@12.27.0",
   "engines": {
-    "node": ">=26.13.1"
+    "node": ">=26.15.0"
   },
   "scripts": {
     "dev": "astro dev",
@@ -23,7 +23,7 @@
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.9",
-    "@sveltia/cms": "^5.1.0",
+    "@sveltia/cms": "^5.6.6",
     "astro": "^7.4.13",
     "photoswipe": "^5.4.4",
     "sharp": "^0.35.5",
@@ -37,14 +37,14 @@
     "@mdn/mdn-http-observatory": "1.7.2",
     "@playwright/test": "^1.65.1",
     "@types/node": "^26.6.11",
-    "eslint": "^10.15.0",
+    "eslint": "^10.16.0",
     "eslint-plugin-astro": "^3.2.2",
     "eslint-plugin-jsx-a11y": "^6.10.2",
-    "globals": "^17.14.0",
+    "globals": "^17.15.0",
     "prettier": "^3.10.1",
     "prettier-plugin-astro": "^1.1.2",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.74.0",
-    "wrangler": "^4.166.0"
+    "wrangler": "^4.171.0"
   }
 }
