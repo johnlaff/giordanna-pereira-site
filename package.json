@@ -22,7 +22,7 @@
     "lighthouse": "node scripts/lighthouse.ts"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "^14.4.10",
+    "@astrojs/cloudflare": "^14.4.11",
     "@sveltia/cms": "^5.7.0",
     "astro": "^7.4.14",
     "photoswipe": "^5.4.4",
@@ -36,7 +36,7 @@
     "@lhci/cli": "0.17.0",
     "@mdn/mdn-http-observatory": "1.7.2",
     "@playwright/test": "^1.65.2",
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "eslint": "^10.16.0",
     "eslint-plugin-astro": "^3.2.3",
     "eslint-plugin-jsx-a11y": "^6.10.2",
