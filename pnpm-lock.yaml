@@ -184,8 +184,8 @@ settings:
 overrides:
   miniflare>sharp: ^0.35.6
   miniflare>undici: ^7.30.5
-  miniflare>ws: ^8.23.2
-  '@cloudflare/vite-plugin>ws': ^8.23.2
+  miniflare>ws: ^8.23.3
+  '@cloudflare/vite-plugin>ws': ^8.23.3
   tmp: '>=0.2.7'
   '@emnapi/core': ^1.11.3
   '@emnapi/runtime': ^1.11.3
@@ -4994,6 +4994,18 @@ packages:
       utf-8-validate:
         optional: true
 
+  ws@8.23.3:
+    resolution: {integrity: sha512-ezVYJPCegmCKBHT601xMRCmEkPIfkpOPwDjbAtrqG2JTYl5BlJgC5EUDoHRCq81oSMoqA0Tr0S4pns1xtL+PSg==}
+    engines: {node: '>=10.0.0'}
+    peerDependencies:
+      bufferutil: ^4.0.1
+      utf-8-validate: '>=5.0.2'
+    peerDependenciesMeta:
+      bufferutil:
+        optional: true
+      utf-8-validate:
+        optional: true
+
   xdg-basedir@5.1.0:
     resolution: {integrity: sha512-GCPAHLvrIH13+c0SuacwvRYj2SxJXQ4kaVTT5xgL3kPrz56XxkF21IGhjSE1+W0aw7gpBWRGXLCPnPby6lSpmQ==}
     engines: {node: '>=12'}
@@ -5464,7 +5476,7 @@ snapshots:
       unenv: 2.0.0-rc.24
       vite: 8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1)
       wrangler: 4.173.1(@types/node@26.6.12)
-      ws: 8.23.2
+      ws: 8.23.3
     transitivePeerDependencies:
       - '@types/node'
       - bufferutil
@@ -8451,7 +8463,7 @@ snapshots:
       sharp: 0.35.6(@types/node@26.6.12)
       undici: 7.30.5
       workerd: 1.20261201.1
-      ws: 8.23.2
+      ws: 8.23.3
       youch: 4.1.0-beta.10
     transitivePeerDependencies:
       - '@types/node'
@@ -8466,7 +8478,7 @@ snapshots:
       sharp: 0.35.6(@types/node@26.6.12)
       undici: 7.30.5
       workerd: 1.20261208.1
-      ws: 8.23.2
+      ws: 8.23.3
       youch: 4.1.0-beta.10
       zod: 4.6.6
     transitivePeerDependencies:
@@ -9926,6 +9938,8 @@ snapshots:
       strip-ansi: 7.2.0
 
   ws@8.23.2: {}
+
+  ws@8.23.3: {}
 
   xdg-basedir@5.1.0: {}
 
