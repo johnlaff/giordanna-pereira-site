@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { cta, ctaDoProjeto, rotuloDaCta } from '../../src/config.ts';
+import { cta, ctaDoProjeto, rotuloDaConversa } from '../../src/config.ts';
 import { conversaNoWhatsApp } from '../../src/contato/conversa.ts';
 import { projetos } from './projetos.ts';
 
@@ -20,20 +20,22 @@ const abrir = async (page: Page, rota: string) => {
   return avisos;
 };
 
-test('a home fecha com o convite para conversar e o caminho para os projetos', async ({ page }) => {
+test('a home fecha com o convite para conversar e o caminho para os outros contatos', async ({
+  page,
+}) => {
   await page.goto('/');
   const convite = page.locator('.cta');
   await expect(convite.getByRole('heading', { level: 2 })).toHaveText(
     `${cta.titulo} ${cta.enfase}`,
   );
   await expect(convite.getByText(cta.apoio!)).toBeVisible();
-  await expect(convite.getByRole('link', { name: rotuloDaCta })).toHaveAttribute(
+  await expect(convite.getByRole('link', { name: rotuloDaConversa })).toHaveAttribute(
     'href',
     conversaNoWhatsApp(cta.mensagem),
   );
   await expect(convite.getByRole('link', { name: cta.segundoCaminho.rotulo })).toHaveAttribute(
     'href',
-    '/projetos',
+    '/contato',
   );
 });
 
@@ -44,7 +46,7 @@ for (const { rota, slug, dados } of projetos)
     await page.goto(rota);
     const convite = page.locator('.cta');
     await expect(convite).toBeVisible();
-    const href = await convite.getByRole('link', { name: rotuloDaCta }).getAttribute('href');
+    const href = await convite.getByRole('link', { name: rotuloDaConversa }).getAttribute('href');
     expect(new URL(href ?? '').searchParams.get('text')).toContain(dados.titulo);
     const { rotulo } = ctaDoProjeto(dados.titulo).segundoCaminho;
     await expect(convite.getByRole('link', { name: rotulo })).toHaveAttribute('href', '/contato');
@@ -52,6 +54,7 @@ for (const { rota, slug, dados } of projetos)
 
 for (const [rota, bloco, lugar] of [
   ['/', '.rail', 'topo'],
+  ['/', '.hero-caminhos', 'inicio'],
   ['/', '.cta', 'convite'],
   [primeiro.rota, '.cta', 'convite'],
   [primeiro.rota, 'footer', 'rodape'],
@@ -75,7 +78,10 @@ for (const [rota, bloco, lugar] of [
 test('o botão do meio, que abre a conversa em outra aba, também conta', async ({ page }) => {
   const avisos = await abrir(page, '/');
   const resposta = page.waitForResponse(/\/api\/clique/);
-  await page.locator('.cta').getByRole('link', { name: rotuloDaCta }).click({ button: 'middle' });
+  await page
+    .locator('.cta')
+    .getByRole('link', { name: rotuloDaConversa })
+    .click({ button: 'middle' });
   expect((await resposta).status()).toBe(204);
   expect(avisos).toHaveLength(1);
 });
@@ -84,7 +90,7 @@ test('a conversa abre mesmo com a contagem fora do ar', async ({ page }) => {
   await abrir(page, '/');
   await page.route('**/api/clique**', (r) => r.abort());
   const conversa = page.waitForEvent('popup');
-  await page.locator('.cta').getByRole('link', { name: rotuloDaCta }).click();
+  await page.locator('.cta').getByRole('link', { name: rotuloDaConversa }).click();
   expect((await conversa).url()).toBe(conversaNoWhatsApp(cta.mensagem));
 });
 

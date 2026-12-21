@@ -12,6 +12,7 @@ export const rotas = [
   '/',
   '/projetos',
   ...projetos.map(({ rota }) => rota),
+  '/servicos',
   '/contato',
   rota404,
 ] as const;

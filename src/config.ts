@@ -128,6 +128,9 @@ export const hero = {
   enfase: 'para viver.',
   subtitulo:
     'Arquiteta e Urbanista e Técnica em Edificações, integrando metodologia BIM do estudo preliminar ao detalhamento executivo.',
+  /** Os dois caminhos sob o texto: o trabalho dela, que todo visitante quer ver, e a conversa. */
+  projetos: { rotulo: 'Ver projetos', href: '/projetos' },
+  mensagem: 'Oi, Giordanna! Vi o seu site e quero conversar com você.',
   /** Descrição do render para quem não vê a imagem de fundo. */
   alt: 'Render do Edifício Vitalis: fachada curva com brises de madeira entre árvores.',
   legenda: 'Edifício Vitalis, projeto acadêmico na UFU · Uberlândia, MG',
@@ -178,6 +181,8 @@ export const projetos = {
   chamada: `${resumoDosProjetos} Cada projeto com sua ficha técnica e\u00a0galeria.`,
   descricao:
     'Os projetos de Giordanna Pereira: arquitetura, habitação de interesse social, interiores e documentação executiva, cada um com ficha técnica e galeria.',
+  /** O link que leva dos primeiros Projetos, na home, à Grade inteira. */
+  verTodos: 'Ver todos',
 } as const;
 
 /**
@@ -195,17 +200,20 @@ export type Cta = {
   segundoCaminho: { rotulo: string; href: string };
 };
 
-/** O que o botão da CTA diz, na home e nos Projetos. */
-export const rotuloDaCta = 'Conversar no WhatsApp';
+/** O que diz todo link que abre a Conversa, no hero e na CTA. */
+export const rotuloDaConversa = 'Conversar no WhatsApp';
 
-/** A CTA que fecha a home: a conversa e o caminho para a Grade de projetos. */
+/** Para quem prefere e-mail, LinkedIn ou formulário à Conversa. */
+const outrosContatos = { rotulo: 'Ver outros contatos', href: '/contato' };
+
+/** A CTA que fecha a home e os Serviços. */
 export const cta: Cta = {
   titulo: 'Vamos trabalhar',
   enfase: 'juntos?',
   apoio:
     'Um projeto para o seu espaço, uma parceria com o seu escritório ou uma vaga na sua\u00a0equipe.',
   mensagem: 'Oi, Giordanna! Vi o seu site e quero conversar com você.',
-  segundoCaminho: { rotulo: 'Ver projetos', href: '/projetos' },
+  segundoCaminho: outrosContatos,
 };
 
 /** A CTA que fecha a página de um Projeto, com o nome dele na mensagem. */
@@ -213,7 +221,7 @@ export const ctaDoProjeto = (projeto: string): Cta => ({
   titulo: 'Gostou do projeto?',
   enfase: 'Vamos conversar.',
   mensagem: `Oi, Giordanna! Vi o projeto ${projeto} no seu site e quero conversar com você.`,
-  segundoCaminho: { rotulo: 'Ver outros contatos', href: '/contato' },
+  segundoCaminho: outrosContatos,
 });
 
 /**

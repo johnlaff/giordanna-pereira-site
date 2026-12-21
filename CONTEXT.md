@@ -71,7 +71,7 @@ Uma linha da grade de dados objetivos do bloco Sobre, na home: um rótulo curto 
 _Avoid_: qualificação, dado, item
 
 **CTA**:
-O convite que fecha a home e a página de cada Projeto: uma frase, o botão que abre a Conversa e um segundo caminho (a Grade de projetos, na home; a página de contato, no Projeto). Fala com quem quer um projeto, com quem procura parceria e com quem tem uma vaga, sem supor qual deles está lendo.
+O convite que fecha a home, os Serviços e a página de cada Projeto: uma frase, o botão que abre a Conversa e um segundo caminho, para a página de contato. Fala com quem quer um projeto, com quem procura parceria e com quem tem uma vaga, sem supor qual deles está lendo.
 _Avoid_: chamada, call to action, banner
 
 **Ordem**:
@@ -81,6 +81,12 @@ _Avoid_: posição, índice, peso
 **Grade de projetos**:
 A listagem de todos os Projetos em `/projetos`, com o primeiro em destaque.
 _Avoid_: grid, lista de projetos, portfólio
+
+### Serviços
+
+**Serviço**:
+Um tipo de trabalho que alguém pode contratar de Giordanna (ex.: Interiores, Documentação executiva), com uma frase na página `/servicos`. São os mesmos da linha "Serviços" das Credenciais, que ela edita no CMS; o texto da página é mantido por João e só muda com a aprovação dela (ADR 0020).
+_Avoid_: oferta, produto, pacote, solução
 
 ### Depoimentos e contato
 

@@ -1,0 +1,100 @@
+---
+/**
+ * Os Serviços: o que Giordanna faz, separado por quem procura, com Projetos que mostram cada
+ * grupo. Os textos moram em `src/servicos.ts`.
+ */
+import { getCollection } from 'astro:content';
+import { dadosDosServicos } from '../compartilhamento/dados-estruturados';
+import CardsDeProjetos from '../components/CardsDeProjetos.astro';
+import CTA from '../components/CTA.astro';
+import Revelar from '../components/Revelar.astro';
+import { cta } from '../config';
+import Base from '../layouts/Base.astro';
+import { gruposDeServicos, paginaDeServicos as pagina } from '../servicos';
+
+if (Astro.site === undefined)
+  throw new Error('sem `site` em astro.config.ts, o JSON-LD não tem URL');
+const todos = await getCollection('projetos');
+const grupos = gruposDeServicos.map((grupo) => ({
+  ...grupo,
+  exemplos: grupo.projetos.flatMap((slug) => todos.filter(({ id }) => id === slug)),
+}));
+---
+
+<Base
+  titulo={pagina.tituloDaBusca}
+  descricao={pagina.descricao}
+  secao="servicos"
+  rota="/servicos"
+  dadosEstruturados={dadosDosServicos(Astro.site)}
+>
+  <Revelar />
+  <div class="shell">
+    <div class="page-head">
+      <h1>{pagina.titulo}</h1>
+      <p>{pagina.chamada}</p>
+      <p>{pagina.atendimento}</p>
+    </div>
+    {grupos.map(({ titulo, servicos, exemplos }) => (
+      <section class="grupo">
+        <h2>{titulo}</h2>
+        <dl>
+          {servicos.map(({ nome, texto }) => (
+            <div>
+              <dt>{nome}</dt>
+              <dd>{texto}</dd>
+            </div>
+          ))}
+        </dl>
+        {exemplos.length > 0 && <CardsDeProjetos projetos={exemplos} />}
+      </section>
+    ))}
+    <p class="credito">{pagina.credito}</p>
+    <CTA {...cta} />
+  </div>
+</Base>
+
+<style>
+  .grupo {
+    padding-top: clamp(36px, 6vh, 72px);
+  }
+  .grupo h2 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    font-size: var(--fs-form);
+    line-height: 1.15;
+    margin-bottom: clamp(18px, 3vh, 28px);
+  }
+  .grupo dl {
+    border-top: 1px solid var(--line);
+    margin-bottom: clamp(28px, 4vh, 44px);
+  }
+  .grupo dl div {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    align-items: baseline;
+    gap: 4px clamp(20px, 4vw, 56px);
+    padding: clamp(14px, 2.2vh, 20px) 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .grupo dt {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    font-size: var(--fs-pn);
+    line-height: 1.2;
+  }
+  .grupo dd,
+  .credito {
+    color: var(--ink-soft);
+    text-wrap: pretty;
+  }
+  /* Legenda dos cards logo acima: sobe por dentro do respiro que a grade deixa embaixo. */
+  .credito {
+    margin-top: calc(18px - var(--sp-page));
+  }
+  @media (max-width: 640px) {
+    .grupo dl div {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

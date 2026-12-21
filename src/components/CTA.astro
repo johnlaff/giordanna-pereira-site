@@ -1,10 +1,10 @@
 ---
 /**
- * A CTA que fecha a home e a página de cada Projeto: o convite, o botão que abre a conversa no
+ * A CTA que fecha a home, os Serviços e a página de cada Projeto: o convite, o botão que abre a conversa no
  * WhatsApp com a mensagem pronta e um segundo caminho. Quem usa passa as classes de moldura: a
- * home, que revela os blocos por rolagem, dá `shell rv`; a página de Projeto já está na dela.
+ * home, que revela os blocos por rolagem, dá `shell rv`; as outras páginas já estão na delas.
  */
-import { rotuloDaCta, type Cta } from '../config';
+import { rotuloDaConversa, type Cta } from '../config';
 import { conversaNoWhatsApp } from '../contato/conversa';
 import Icone from './Icone.astro';
 
@@ -22,7 +22,7 @@ const { titulo, enfase, apoio, mensagem, segundoCaminho, class: classe } = Astro
   {apoio && <p>{apoio}</p>}
   <div class="caminhos">
     <a class="btn" href={conversaNoWhatsApp(mensagem)} target="_blank" rel="noopener">
-      {rotuloDaCta}
+      {rotuloDaConversa}
       <Icone nome="whatsapp" />
     </a>
     <a class="segundo" href={segundoCaminho.href}>

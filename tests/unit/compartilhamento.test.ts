@@ -10,6 +10,7 @@ import {
   dadosDoPerfil,
   dadosDoProjeto,
   dadosDoWebSite,
+  dadosDosServicos,
   jsonLd,
 } from '../../src/compartilhamento/dados-estruturados.ts';
 import { errosDeJsonLd } from '../schema-org.ts';
@@ -78,6 +79,7 @@ test('o site tem um Cartão por rota pública, na ordem do sitemap', () => {
       'og/projetos.jpg',
       'og/projetos/edificio-vitalis.jpg',
       'og/projetos/mirante-cestes.jpg',
+      'og/servicos.jpg',
       'og/contato.jpg',
     ],
   );
@@ -93,7 +95,8 @@ test('a Grade leva a Capa do primeiro Projeto na Ordem', () => {
 });
 
 test('a home abre com o hero e o contato com a chamada da página', () => {
-  const [home, , contato] = cartoesDoSite([]);
+  const cartoes = cartoesDoSite([]);
+  const [home, contato] = [cartoes[0], cartoes.at(-1)];
   assert.equal(home?.fundo, 'src/assets/hero.webp');
   assert.equal(home?.titulo, 'Espaços projetados');
   assert.equal(home?.enfase, 'para viver.');
@@ -286,4 +289,17 @@ test('a imagem que o CMS grava a partir da raiz do projeto chega ao Cartão como
       galeria: ['src/assets/casa-render.webp', 'src/assets/casa-prancha.webp'],
     },
   );
+});
+
+test('cada Serviço é um Service prestado por Giordanna, na área em que ela atende, sem preço', () => {
+  const dados = dadosDosServicos(site);
+  for (const servico of dados) {
+    assert.deepEqual(errosDeJsonLd(servico), [], servico.name);
+    assert.equal(servico.provider['@id'], 'https://giordannapereira.arq.br/#giordanna');
+    assert.ok(!('offers' in servico));
+  }
+  assert.deepEqual(dados.find(({ name }) => name === 'Reforma')?.areaServed, [
+    { '@type': 'City', name: 'Uberlândia, MG' },
+    { '@type': 'City', name: 'Araxá, MG' },
+  ]);
 });

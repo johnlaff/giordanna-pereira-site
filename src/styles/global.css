@@ -203,6 +203,13 @@ main {
 .btn:hover svg {
   transform: translateX(4px);
 }
+/* Em 320 px o rótulo mais longo ainda cabe numa linha. */
+@media (max-width: 350px) {
+  .btn {
+    padding-inline: 20px;
+    letter-spacing: 0.1em;
+  }
+}
 
 /* ============ ENTRADA POR ROLAGEM ============ */
 /* Cada bloco `.rv` sobe e aparece quando entra na tela. Sem JavaScript nada disso acontece,
