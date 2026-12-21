@@ -12,8 +12,14 @@
  * verificável pelo runner do Node sem o runtime da Cloudflare.
  */
 
-/** Os assuntos do formulário, na ordem do Preview. O Worker recusa qualquer outro. */
+/**
+ * Os assuntos do formulário: primeiro os Serviços, depois os do Preview. O Worker recusa qualquer
+ * outro.
+ */
 export const assuntos = [
+  'Interiores de apartamento',
+  'Reforma de apartamento',
+  'Consultoria on-line',
   'Projeto residencial',
   'Projeto comercial',
   'Documentação executiva / BIM',

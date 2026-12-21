@@ -3,8 +3,9 @@
  * publica. As propriedades de cada tipo e o que elas aceitam foram copiados das páginas do
  * próprio schema.org (https://schema.org/Person, /ProfilePage, /CreativeWork, /WebSite,
  * /ImageObject, /EducationalOccupationalCredential, /Organization, /EducationalOrganization,
- * /PostalAddress, /Place e /Thing, de que todos herdam) — é a fonte independente contra a qual
- * os dados do site são conferidos, e não uma segunda leitura do código que os monta.
+ * /PostalAddress, /Place, /Service, /City, /Country e /Thing, de que todos herdam) — é a fonte
+ * independente contra a qual os dados do site são conferidos, e não uma segunda leitura do
+ * código que os monta.
  *
  * Não é o vocabulário inteiro: uma propriedade válida no schema.org que o site ainda não usa
  * não está aqui, e usá-la pede acrescentá-la, com a fonte.
@@ -20,7 +21,9 @@ type Valor =
   | 'Organization'
   | 'EducationalOrganization'
   | 'EducationalOccupationalCredential'
-  | 'ImageObject';
+  | 'ImageObject'
+  | 'City'
+  | 'Country';
 
 /** O que uma propriedade aceita: um tipo, ou qualquer um de uma lista (`image` é URL ou ImageObject). */
 type Aceita = Valor | readonly Valor[];
@@ -82,6 +85,17 @@ const vocabulario: Record<string, Record<string, Aceita>> = {
     addressCountry: 'texto',
   },
   Place: { ...coisa, address: 'PostalAddress' },
+  // City e Country são AdministrativeArea, que é Place.
+  City: { ...coisa, address: 'PostalAddress' },
+  Country: { ...coisa, address: 'PostalAddress' },
+  // O provider aceita também Organization, e a areaServed, qualquer lugar ou texto; os do site
+  // são a Person dela e as cidades, ou o país.
+  Service: {
+    ...coisa,
+    serviceType: 'texto',
+    provider: 'Person',
+    areaServed: ['City', 'Country'],
+  },
 };
 
 const ehObjeto = (v: unknown): v is Record<string, unknown> =>

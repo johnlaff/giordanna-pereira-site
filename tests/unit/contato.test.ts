@@ -96,7 +96,7 @@ test('todos os campos inválidos voltam de uma vez, não um por envio', () => {
   });
 });
 
-test('o assunto precisa ser um dos cinco do formulário', () => {
+test('o assunto precisa ser um dos que o formulário oferece', () => {
   for (const assunto of assuntos) assert.equal(lerMensagem(valido({ assunto })).ok, true);
   assert.equal(lerMensagem(valido({ assunto: '' })).ok, false);
 });

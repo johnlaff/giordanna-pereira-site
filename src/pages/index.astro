@@ -3,12 +3,14 @@ import CTA from '../components/CTA.astro';
 import Depoimentos from '../components/Depoimentos.astro';
 import Ferramentas from '../components/Ferramentas.astro';
 import Hero from '../components/Hero.astro';
+import ListaDeServicos from '../components/ListaDeServicos.astro';
 import Revelar from '../components/Revelar.astro';
 import Sobre from '../components/Sobre.astro';
 import { arquivoDoImg, variantesDoRetrato } from '../components/variantes';
 import { dadosDoPerfil, dadosDoWebSite } from '../compartilhamento/dados-estruturados';
 import { cta, sobre } from '../config';
 import Base from '../layouts/Base.astro';
+import { paginaDeServicos } from '../servicos';
 
 if (Astro.site === undefined)
   throw new Error('sem `site` em astro.config.ts, o JSON-LD não tem URL');
@@ -26,8 +28,29 @@ const retrato = {
 >
   <Revelar />
   <Hero />
+  <section class="shell">
+    <div class="sec-head">
+      <h2 class="sec-title">{paginaDeServicos.titulo}</h2>
+      <span class="sec-rule" aria-hidden="true"></span>
+    </div>
+    <div class="rv servicos-da-home">
+      <ListaDeServicos />
+    </div>
+  </section>
   <Sobre />
-  <Ferramentas />
   <Depoimentos />
+  <Ferramentas />
   <CTA {...cta} class="shell rv" />
 </Base>
+
+<style>
+  .servicos-da-home {
+    padding-bottom: var(--sp-sec);
+  }
+  /* No celular o fio do título fica logo acima da lista e faz o papel do dela. */
+  @media (max-width: 640px) {
+    .servicos-da-home :global(.servicos) {
+      border-top: 0;
+    }
+  }
+</style>

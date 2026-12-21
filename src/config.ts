@@ -17,7 +17,7 @@ export const site = {
    */
   titulo: 'Giordanna Pereira · Arquiteta e Urbanista',
   descricao:
-    'Giordanna Pereira, arquiteta e urbanista em Uberlândia, MG, com projetos para todo o Brasil: residenciais, comerciais, interiores e documentação executiva em BIM.',
+    'Giordanna Pereira, arquiteta e urbanista em Uberlândia, MG. Interiores e reforma de apartamento na região, e consultoria on-line para todo o Brasil.',
   url: 'https://giordannapereira.arq.br',
 } as const;
 
@@ -120,14 +120,17 @@ export const contatos: readonly Contato[] = [
 
 /**
  * O hero da home. `titulo` e `enfase` são as duas linhas do h1; a ênfase é a segunda, em tom
- * mais claro. O espaço antes de "executivo" é inquebrável: a palavra não pode cair sozinha
- * na última linha.
+ * mais claro. O subtítulo diz o que ela faz por quem chega; formação e BIM estão no Sobre. O espaço antes da última palavra é inquebrável: ela não pode cair sozinha na
+ * última linha.
  */
 export const hero = {
   titulo: 'Espaços projetados',
   enfase: 'para viver.',
   subtitulo:
-    'Arquiteta e Urbanista e Técnica em Edificações, integrando metodologia BIM do estudo preliminar ao detalhamento executivo.',
+    'Projeto de interiores e de reforma em Uberlândia, e consultoria on-line para todo o Brasil. Do primeiro layout aos desenhos que vão para a\u00a0obra.',
+  /** O que o botão do hero deixa escrito no WhatsApp. */
+  mensagem: 'Oi, Giordanna! Vi o seu site e quero conversar sobre um projeto.',
+  segundoCaminho: { rotulo: 'Ver serviços', href: '/servicos' },
   /** Descrição do render para quem não vê a imagem de fundo. */
   alt: 'Render do Edifício Vitalis: fachada curva com brises de madeira entre árvores.',
   legenda: 'Edifício Vitalis, projeto acadêmico na UFU · Uberlândia, MG',
@@ -139,8 +142,8 @@ export const hero = {
  * (`src/content/home/sobre.yml`).
  */
 export const sobre = {
-  titulo: 'Pronta para',
-  enfase: 'somar.',
+  titulo: 'Primeiro eu escuto,',
+  enfase: 'depois eu desenho.',
   retratoAlt: 'Retrato de Giordanna Pereira com capacete de obra',
 } as const;
 
@@ -191,10 +194,10 @@ export type Cta = {
   segundoCaminho: { rotulo: string; href: string };
 };
 
-/** O que o botão da CTA diz, na home e nos Projetos. */
-export const rotuloDaCta = 'Conversar no WhatsApp';
+/** O que diz todo botão que abre a Conversa. */
+export const rotuloDaConversa = 'Conversar no WhatsApp';
 
-/** A CTA que fecha a home: a conversa e o caminho para a Grade de projetos. */
+/** A CTA que fecha a home e a lista de Serviços: a conversa e o caminho para a Grade de projetos. */
 export const cta: Cta = {
   titulo: 'Vamos conversar',
   enfase: 'sobre o seu projeto?',
@@ -210,6 +213,14 @@ export const ctaDoProjeto = (projeto: string): Cta => ({
   segundoCaminho: { rotulo: 'Escrever pelo formulário', href: '/contato' },
 });
 
+/** A CTA que fecha a página de um Serviço, com a mensagem dele. */
+export const ctaDoServico = (mensagem: string): Cta => ({
+  titulo: 'Quer conversar',
+  enfase: 'sobre o seu caso?',
+  mensagem,
+  segundoCaminho: { rotulo: 'Escrever pelo formulário', href: '/contato' },
+});
+
 /**
  * A página de contato: o cabeçalho, os dois blocos e tudo o que o formulário escreve na tela.
  * O e-mail da alternativa, mostrado quando o envio falha, é o `emailExibido` acima, e não uma
@@ -221,11 +232,11 @@ export const ctaDoProjeto = (projeto: string): Cta => ({
 export const contato = {
   titulo: 'Contato',
   descricao:
-    'Fale com Giordanna Pereira, arquiteta e urbanista em Uberlândia, MG: projetos residenciais e comerciais, documentação executiva ou uma vaga na sua equipe.',
+    'Fale com Giordanna Pereira, arquiteta e urbanista em Uberlândia, MG: interiores, reforma, consultoria on-line ou documentação executiva.',
   /** O h1 em duas partes: no celular a segunda desce para a linha de baixo. */
   chamada: ['Tem um projeto', 'para tirar do papel?'],
   subtitulo:
-    'Projetos residenciais e comerciais, documentação executiva ou uma vaga na sua equipe: escreva e eu respondo em até dois dias úteis.',
+    'Interiores, reforma, consultoria on-line ou documentação executiva: escreva e eu respondo em até dois dias úteis.',
   canais: { titulo: 'Contato direto', chamada: 'Escolha o canal que preferir.' },
   formulario: {
     titulo: 'Ou envie uma mensagem',
