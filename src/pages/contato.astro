@@ -27,7 +27,7 @@ const [inicio, fim] = contato.chamada;
           <h2>{contato.canais.titulo}</h2>
           <p>{contato.canais.chamada}</p>
         </div>
-        <ul class="c-list">
+        <ul class="c-list" data-lugar="canais">
           {contatos.map(({ rotulo, href, texto, externo }) => (
             <li>
               <a href={href} {...(externo ? { target: '_blank', rel: 'noopener' } : {})}>

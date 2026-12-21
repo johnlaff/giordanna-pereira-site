@@ -1,10 +1,12 @@
 ---
 import { getCollection } from 'astro:content';
 import { dadosDoProjeto } from '../../compartilhamento/dados-estruturados';
+import CTA from '../../components/CTA.astro';
 import Compartilhe from '../../components/Compartilhe.astro';
 import Ficha from '../../components/Ficha.astro';
 import Galeria from '../../components/Galeria.astro';
 import { arquivoDoImg, variantesDaGaleria } from '../../components/variantes';
+import { ctaDoProjeto } from '../../config';
 import { ordenarProjetos, textosDaGaleria, vizinhosNaOrdem } from '../../content.schema';
 import Base from '../../layouts/Base.astro';
 import { rotaDoProjeto } from '../../rotas';
@@ -57,6 +59,7 @@ const imagensDaGaleria = await Promise.all(
       </Ficha>
     </div>
     <Galeria imagens={galeria} textosAlternativos={textosAlternativos} titulo={titulo} />
+    <CTA {...ctaDoProjeto(titulo)} />
     {vizinhos && (
       <nav class="pn" aria-label="Outros projetos">
         <a href={rotaDoProjeto(vizinhos.anterior.id)}>

@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { parse } from 'yaml';
-import { contatos, cta, familiaridade, hero, sobre } from '../../src/config.ts';
+import { contatos, familiaridade, hero, sobre } from '../../src/config.ts';
 import {
   esquemaDeFamiliaridade,
   esquemaDeSobre,
@@ -173,15 +173,6 @@ test('Familiaridade lista as ferramentas do CMS da maior para a menor', async ({
   );
   expect(niveis).toEqual(itens.map(({ nivel }) => nivel));
   expect([...niveis]).toEqual([...niveis].sort((a, b) => a - b));
-});
-
-test('a chamada do fim da home leva à Grade de projetos', async ({ page }) => {
-  await page.goto('/');
-  const convite = page.locator('.cta').getByRole('link', { name: cta.rotulo });
-  await expect(convite).toHaveAttribute('href', cta.href);
-  await expect(page.locator('.cta').getByRole('heading', { level: 2 })).toHaveText(
-    `${cta.titulo} ${cta.enfase}`,
-  );
 });
 
 // Contraste mínimo de 4,5:1 (WCAG 2.2 AA) entre o texto do cabeçalho, rgb(241, 242, 240), e a

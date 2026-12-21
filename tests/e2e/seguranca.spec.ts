@@ -124,6 +124,14 @@ test('o endpoint do contato responde com os headers de segurança', async ({ req
   conferirHeaders(resposta.headers());
 });
 
+test('a contagem de cliques responde com os headers de segurança', async ({ request, baseURL }) => {
+  const resposta = await request.post('/api/clique?pagina=/&lugar=convite', {
+    headers: { Origin: baseURL ?? '' },
+  });
+  expect(resposta.status()).toBe(204);
+  conferirHeaders(resposta.headers());
+});
+
 // O CMS fica fora das rotas públicas e da regra das duas origens (ADR 0014), mas não dos headers.
 test('o CMS responde com os headers de segurança', async ({ request }) => {
   conferirHeaders((await request.get('/admin')).headers());

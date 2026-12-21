@@ -18,8 +18,14 @@
     // /api/admin/entrar (ADR 0014): as rotas da API vão ao Worker antes dos arquivos.
     "run_worker_first": ["/api/*"],
   },
-  "observability": { "enabled": true },
+  // O log de cada pedido fica desligado: ele guarda o IP de quem envia o formulário ou clica no
+  // WhatsApp (ADR 0019). O que o código escreve no console e as exceções continuam gravados.
+  "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false } },
   // Um ponto por envio do formulário, com o desfecho (ADR 0017). O Web Analytics não conta
   // eventos, e a análise HTTP da zona só guarda 31 dias; o Analytics Engine guarda 3 meses.
-  "analytics_engine_datasets": [{ "binding": "CONTATO_ENVIOS", "dataset": "contato_envios" }],
+  // Do mesmo jeito, um ponto por clique num link de WhatsApp (ADR 0019).
+  "analytics_engine_datasets": [
+    { "binding": "CONTATO_ENVIOS", "dataset": "contato_envios" },
+    { "binding": "WHATSAPP_CLIQUES", "dataset": "whatsapp_cliques" },
+  ],
 }

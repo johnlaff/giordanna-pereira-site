@@ -1,0 +1,27 @@
+---
+/**
+ * Avisa o Worker quando alguém abre uma Conversa pelo WhatsApp (ADR 0019). Vai na casca, porque
+ * o rodapé de toda página tem o link. O aviso é um `sendBeacon`, que sai mesmo com a página
+ * indo embora e não atrasa a conversa; sem JavaScript o link funciona igual, só não conta.
+ *
+ * O bloco do link diz o lugar dele no `data-lugar`. O "WhatsApp" do Compartilhe manda a página a
+ * outra pessoa, não fala com Giordanna, e por isso fica de fora.
+ */
+---
+
+<script>
+  import { avisoDeClique, inicioDaConversa } from '../contato/conversa';
+
+  const contar = ({ target }: MouseEvent) => {
+    if (!(target instanceof Element)) return;
+    const link = target.closest(`a[href^="${inicioDaConversa}"]`);
+    const lugar = link?.closest<HTMLElement>('[data-lugar]')?.dataset['lugar'];
+    if (lugar !== undefined) navigator.sendBeacon(avisoDeClique(location.pathname, lugar));
+  };
+  document.addEventListener('click', contar);
+  // O botão do meio do mouse abre a conversa em outra aba e não dispara `click`; o direito, que
+  // só abre o menu, dispara o mesmo evento e não conta.
+  document.addEventListener('auxclick', (evento) => {
+    if (evento.button === 1) contar(evento);
+  });
+</script>
