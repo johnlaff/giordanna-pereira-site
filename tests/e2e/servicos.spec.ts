@@ -6,7 +6,7 @@ import { errosDeJsonLd } from '../schema-org.ts';
 import { projetos } from './projetos.ts';
 
 // O site serve a três visitantes ao mesmo tempo: quem contrata um projeto, quem procura parceria
-// e quem tem uma vaga (CLAUDE.md). A home é o portfólio; os Serviços têm uma página própria.
+// e quem tem uma vaga (ADR 0020). A home é o portfólio; os Serviços têm uma página própria.
 
 test('o hero leva primeiro aos projetos e, ao lado, à conversa', async ({ page }) => {
   await page.goto('/');
@@ -46,7 +46,9 @@ test('a página de Serviços diz cada um, para quem é e que Projetos o mostram'
     const destinos = await bloco
       .locator('.card')
       .evaluateAll((cards) => cards.map((card) => card.getAttribute('href')));
-    expect(destinos).toEqual(grupo.projetos.map((slug) => `/projetos/${slug}`));
+    const naOrdem = projetos.filter(({ slug }) => grupo.projetos.includes(slug));
+    expect(naOrdem).toHaveLength(grupo.projetos.length);
+    expect(destinos).toEqual(naOrdem.map(({ rota }) => rota));
   }
 });
 

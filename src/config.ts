@@ -87,11 +87,17 @@ export type Contato = {
   externo: boolean;
 };
 
+/**
+ * O que a Conversa já traz escrito quando não parte de um Projeto. Não diz o assunto, porque
+ * quem escreve pode ser cliente, escritório ou empresa com uma vaga.
+ */
+const mensagemDoSite = 'Oi, Giordanna! Vi o seu site e quero conversar com você.';
+
 export const contatos: readonly Contato[] = [
   {
     tipo: 'whatsapp',
     rotulo: 'WhatsApp',
-    href: conversaNoWhatsApp('Oi, Giordanna! Vi o seu site e quero conversar com você.'),
+    href: conversaNoWhatsApp(mensagemDoSite),
     texto: '+55 34 99946-1403',
     externo: true,
   },
@@ -130,7 +136,7 @@ export const hero = {
     'Arquiteta e Urbanista e Técnica em Edificações, integrando metodologia BIM do estudo preliminar ao detalhamento executivo.',
   /** Os dois caminhos sob o texto: o trabalho dela, que todo visitante quer ver, e a conversa. */
   projetos: { rotulo: 'Ver projetos', href: '/projetos' },
-  mensagem: 'Oi, Giordanna! Vi o seu site e quero conversar com você.',
+  mensagem: mensagemDoSite,
   /** Descrição do render para quem não vê a imagem de fundo. */
   alt: 'Render do Edifício Vitalis: fachada curva com brises de madeira entre árvores.',
   legenda: 'Edifício Vitalis, projeto acadêmico na UFU · Uberlândia, MG',
@@ -200,7 +206,7 @@ export type Cta = {
   segundoCaminho: { rotulo: string; href: string };
 };
 
-/** O que diz todo link que abre a Conversa, no hero e na CTA. */
+/** O que diz o link da Conversa escrito por extenso, no hero e na CTA. */
 export const rotuloDaConversa = 'Conversar no WhatsApp';
 
 /** Para quem prefere e-mail, LinkedIn ou formulário à Conversa. */
@@ -212,7 +218,7 @@ export const cta: Cta = {
   enfase: 'juntos?',
   apoio:
     'Um projeto para o seu espaço, uma parceria com o seu escritório ou uma vaga na sua\u00a0equipe.',
-  mensagem: 'Oi, Giordanna! Vi o seu site e quero conversar com você.',
+  mensagem: mensagemDoSite,
   segundoCaminho: outrosContatos,
 };
 
@@ -251,7 +257,7 @@ export const contato = {
       assunto: { rotulo: 'Assunto', vazio: 'Selecione', erro: 'Escolha um assunto.' },
       mensagem: {
         rotulo: 'Mensagem',
-        erro: `Conte um pouco sobre o projeto (pelo menos ${MINIMO_DA_MENSAGEM} caracteres).`,
+        erro: `Conte um pouco mais (pelo menos ${MINIMO_DA_MENSAGEM} caracteres).`,
       },
       consentimento: {
         rotulo:

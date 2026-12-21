@@ -15,9 +15,11 @@ test('nenhum preço aparece nos Serviços, por regra do CAU', () => {
 test('o que exige ir ao local só é oferecido nas cidades em que ela atende em pessoa', () => {
   for (const nome of ['Reforma', 'Medição']) {
     const servico = servicos.find((s) => s.nome === nome)!;
-    assert.deepEqual(servico.areas, ['Uberlândia', 'Araxá']);
+    assert.equal(servico.exigeVisita, true);
   }
   assert.match(paginaDeServicos.atendimento, /Reforma e medição exigem visita/);
+  // O resultado de busca não pode dar a entender que a reforma é feita a distância.
+  assert.match(paginaDeServicos.descricao, /Reforma em Uberlândia e Araxá\./);
 });
 
 test('a página oferece o que ela mesma lista no Sobre, e nada além', () => {

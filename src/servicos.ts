@@ -9,20 +9,21 @@
  *
  * O módulo é texto puro, sem o runtime do Astro, para os testes de unidade o lerem.
  */
-import { pessoa } from './config.ts';
-
 export type Servico = {
   nome: string;
   /** O que é, em uma frase, sem prometer etapa, prazo nem quantidade. */
   texto: string;
-  /** Onde ela o presta, para os dados estruturados: as cidades, se exige visita, ou o país. */
-  areas: readonly string[] | 'Brasil';
+  /** Exige ir ao local: só nas cidades em que ela atende em pessoa. Os outros, no Brasil todo. */
+  exigeVisita: boolean;
 };
 
 export type GrupoDeServicos = {
   titulo: string;
   servicos: readonly Servico[];
-  /** Os Projetos do portfólio que mostram o grupo, pelo slug; um que saiu do CMS é pulado. */
+  /**
+   * Os Projetos que mostram o grupo, pelo slug. A sequência deles na página é a Ordem do CMS, e um
+   * que saiu de lá é pulado.
+   */
   projetos: readonly string[];
 };
 
@@ -30,10 +31,11 @@ export const paginaDeServicos = {
   titulo: 'Serviços',
   tituloDaBusca: 'Serviços de arquitetura e interiores em Uberlândia',
   descricao:
-    'Interiores, reforma e consultoria para casa ou negócio, e documentação executiva, modelagem BIM e renderização para escritórios. Uberlândia, Araxá e a distância.',
+    'Reforma em Uberlândia e Araxá. Interiores, consultoria, documentação executiva, modelagem BIM e renderização também a distância, para todo o Brasil.',
   /** A linha do Cartão de compartilhamento. */
   resumo: 'Interiores, reforma, consultoria e documentação executiva.',
-  chamada: 'Para quem quer mudar um espaço e para escritórios que precisam de reforço no projeto.',
+  chamada:
+    'Para quem quer mudar um espaço, e para escritórios e construtoras que precisam de reforço no\u00a0projeto.',
   atendimento:
     'Presencial em Uberlândia e Araxá, a distância no resto do Brasil. Reforma e medição exigem visita, por isso só nas duas cidades.',
   /** Boa parte foi feita em escritórios de outros: o CAU pede o crédito (5.2.12). */
@@ -47,21 +49,21 @@ export const gruposDeServicos: readonly GrupoDeServicos[] = [
       {
         nome: 'Interiores',
         texto: 'Layout, cores, materiais, imagens em 3D e o desenho da marcenaria.',
-        areas: 'Brasil',
+        exigeVisita: false,
       },
       {
         nome: 'Reforma',
         texto: 'Medição, projeto da mudança e os desenhos que orientam a obra.',
-        areas: pessoa.cidadesDeAtuacao,
+        exigeVisita: true,
       },
       {
         nome: 'Consultoria',
         texto:
-          'Orientação para resolver um ambiente sem obra: posição dos móveis, cores e materiais.',
-        areas: 'Brasil',
+          'Avaliação de um imóvel ou de um ambiente antes de decidir: conforto, viabilidade e layout.',
+        exigeVisita: false,
       },
     ],
-    projetos: ['entre-tons', 'quarto-essencia-serena', 'quarto-bosque-encantado'],
+    projetos: ['quarto-essencia-serena', 'entre-tons', 'sala-sindicato'],
   },
   {
     titulo: 'Para escritórios e construtoras',
@@ -69,28 +71,28 @@ export const gruposDeServicos: readonly GrupoDeServicos[] = [
       {
         nome: 'Documentação executiva',
         texto: 'Pranchas, memorial e detalhamento de marcenaria, bancadas e revestimentos.',
-        areas: 'Brasil',
+        exigeVisita: false,
       },
       {
         nome: 'Modelagem BIM',
         texto: 'Modelo em Archicad, do estudo preliminar ao executivo.',
-        areas: 'Brasil',
+        exigeVisita: false,
       },
       {
         nome: 'Renderização',
         texto: 'Imagens em Enscape para apresentar o projeto ao cliente.',
-        areas: 'Brasil',
+        exigeVisita: false,
       },
       {
         nome: 'Medição',
         texto: 'Levantamento do imóvel no local e a planta do que existe hoje.',
-        areas: pessoa.cidadesDeAtuacao,
+        exigeVisita: true,
       },
     ],
     projetos: [
       'trattoria-incanto-residence-club',
       'suite-premium-incanto-residence-club',
-      'consultorio-ginecocare',
+      'banheiro-chocolate',
     ],
   },
 ];

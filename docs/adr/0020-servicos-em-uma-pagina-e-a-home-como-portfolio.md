@@ -8,13 +8,13 @@ O texto fica em `src/servicos.ts`, não no CMS. São promessas de trabalho feita
 
 ## Considered Options
 
-- **Uma página por Serviço, com etapas, entregas e perguntas, e a home voltada a quem contrata**: foi a primeira versão (PR #108, commit 1201c14). Respondia melhor a uma busca específica, mas a procura local por arquiteta no Google é quase nula, o texto descrevia em nome dela um jeito de trabalhar que ela não tinha contado, e a home deixava de servir a quem quer contratá-la para uma vaga.
+- **Uma página por Serviço, com etapas, entregas e perguntas, e a home voltada a quem contrata**: foi a primeira versão (PR #108, commit 1201c14). Uma página por Serviço é o que a prática de busca local recomenda, e pode voltar quando ela tiver casos para contar em cada uma. Hoje a procura local por arquiteta no Google é quase nula, e o texto descrevia em nome dela um jeito de trabalhar que ela não tinha contado, e a home deixava de servir a quem quer contratá-la para uma vaga.
 - **Páginas separadas para cliente e para recrutador**: os dois querem ver a mesma coisa primeiro, os Projetos, e a escolha de um caminho na entrada só atrasaria isso.
-- **Os Serviços na home**: a primeira coisa sob o hero seria uma lista de ofertas, e não o trabalho dela.
+- **Os Serviços na home**: a primeira coisa sob o hero seria o que ela vende, e não o que ela já fez.
 - **Uma collection no CMS**: a Giordanna editaria sozinha, mas uma frase a mais pode virar preço publicado ou serviço que ela não faz, e o build não tem como perceber.
 
 ## Consequences
 
 - Quem quiser mudar a home confere a mudança com os olhos dos três visitantes: cliente, escritório e recrutador.
 - Se ela mudar a linha "Serviços" das Credenciais no CMS, o João muda `src/servicos.ts` junto.
-- Os Projetos de exemplo são citados pelo slug. Um que ela apagar no CMS some da página sem quebrar o build nem travar a publicação dela, mas os testes ficam vermelhos no próximo PR, até alguém trocar o exemplo.
+- Os Projetos de exemplo são citados pelo slug. Um que ela apagar no CMS some da página sem quebrar o build nem travar a publicação dela, mas o CI fica vermelho até alguém trocar o exemplo em `src/servicos.ts`. A sequência deles na página é a do CMS.

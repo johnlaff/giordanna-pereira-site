@@ -60,7 +60,7 @@ const fundoDe = (projeto: ProjetoDoCartao): { fundo?: string } => {
  * o contato. Os Projetos chegam já na Ordem, com as imagens como caminhos relativos à raiz do
  * projeto.
  *
- * A home, os Serviços e o contato usam os renders do Preview; a Grade, a Capa do Projeto que a abre.
+ * A home e o contato usam os renders do Preview; os Serviços, um interior; a Grade, a Capa do Projeto que a abre.
  */
 export const cartoesDoSite = (projetos: readonly ProjetoDoCartao[]): Cartao[] => [
   {

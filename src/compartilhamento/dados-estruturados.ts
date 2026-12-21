@@ -153,20 +153,19 @@ export const dadosDoProjeto = (
  * preço não é publicado, por regra do CAU (`servicos.ts`).
  */
 export const dadosDosServicos = (site: URL) =>
-  servicos.map(({ nome, texto, areas }) => ({
+  servicos.map(({ nome, texto, exigeVisita }) => ({
     '@context': 'https://schema.org' as const,
     '@type': 'Service' as const,
     name: nome,
     description: texto,
     url: new URL('/servicos', site).href,
     provider: giordanna(site),
-    areaServed:
-      areas === 'Brasil'
-        ? { '@type': 'Country' as const, name: 'Brasil' }
-        : areas.map((cidade) => ({
-            '@type': 'City' as const,
-            name: `${cidade}, ${pessoa.estado}`,
-          })),
+    areaServed: exigeVisita
+      ? pessoa.cidadesDeAtuacao.map((cidade) => ({
+          '@type': 'City' as const,
+          name: `${cidade}, ${pessoa.estado}`,
+        }))
+      : { '@type': 'Country' as const, name: 'Brasil' },
   }));
 
 /**

@@ -9,15 +9,16 @@ import CardsDeProjetos from '../components/CardsDeProjetos.astro';
 import CTA from '../components/CTA.astro';
 import Revelar from '../components/Revelar.astro';
 import { cta } from '../config';
+import { ordenarProjetos } from '../content.schema';
 import Base from '../layouts/Base.astro';
 import { gruposDeServicos, paginaDeServicos as pagina } from '../servicos';
 
 if (Astro.site === undefined)
   throw new Error('sem `site` em astro.config.ts, o JSON-LD não tem URL');
-const todos = await getCollection('projetos');
+const todos = ordenarProjetos(await getCollection('projetos'));
 const grupos = gruposDeServicos.map((grupo) => ({
   ...grupo,
-  exemplos: grupo.projetos.flatMap((slug) => todos.filter(({ id }) => id === slug)),
+  exemplos: todos.filter(({ id }) => grupo.projetos.includes(id)),
 }));
 ---
 
@@ -46,10 +47,14 @@ const grupos = gruposDeServicos.map((grupo) => ({
             </div>
           ))}
         </dl>
-        {exemplos.length > 0 && <CardsDeProjetos projetos={exemplos} />}
+        {exemplos.length > 0 && (
+          <Fragment>
+            <CardsDeProjetos projetos={exemplos} />
+            <p class="credito">{pagina.credito}</p>
+          </Fragment>
+        )}
       </section>
     ))}
-    <p class="credito">{pagina.credito}</p>
     <CTA {...cta} />
   </div>
 </Base>
