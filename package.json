@@ -22,7 +22,7 @@
     "lighthouse": "node scripts/lighthouse.ts"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "^14.4.11",
+    "@astrojs/cloudflare": "^15.0.0",
     "@sveltia/cms": "^5.11.0",
     "astro": "^7.5.2",
     "photoswipe": "^5.4.4",
