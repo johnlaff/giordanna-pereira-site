@@ -71,7 +71,7 @@ Uma linha da grade de dados objetivos do bloco Sobre, na home: um rótulo curto 
 _Avoid_: qualificação, dado, item
 
 **CTA**:
-O convite que fecha a home, com uma frase e o botão para a Grade de projetos.
+O convite que fecha a home e a página de cada Projeto: uma frase, o botão que abre a Conversa e um segundo caminho (a Grade de projetos, na home; o formulário, no Projeto).
 _Avoid_: chamada, call to action, banner
 
 **Ordem**:
@@ -95,6 +95,14 @@ _Avoid_: placeholder, mock, rascunho
 **Contato**:
 Um canal público para falar com Giordanna (WhatsApp, LinkedIn, Behance, e-mail), exibido na página de contato e no rodapé. Contatos, hero e CTA são mantidos por João, não pelo CMS; do Sobre e da Familiaridade, só a moldura (título, retrato).
 _Avoid_: social, rede, link
+
+**Conversa**:
+O WhatsApp aberto no número de Giordanna, com uma mensagem já escrita que diz de onde o visitante veio. Todo link de WhatsApp do site abre uma, menos o do Compartilhe, que é um Destino.
+_Avoid_: chat, lead, atendimento
+
+**Clique**:
+A abertura de uma Conversa a partir de um link do site, contada com a página e o lugar do link, sem nada que identifique quem clicou (ADR 0019). Não quer dizer que a pessoa enviou a mensagem.
+_Avoid_: conversão, evento, lead
 
 **Mensagem**:
 O que um visitante envia pelo formulário da página de contato (nome, e-mail, WhatsApp opcional, assunto e texto) e que chega por e-mail a Giordanna, com o visitante no `reply-to`. Não se confunde com Contato, que é o canal.

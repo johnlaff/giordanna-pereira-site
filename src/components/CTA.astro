@@ -1,22 +1,38 @@
 ---
-/** A CTA que fecha a home: o convite e o caminho para a Grade de projetos. */
-import { cta } from '../config';
+/**
+ * A CTA que fecha a home e a página de cada Projeto: o convite, o botão que abre a conversa no
+ * WhatsApp com a mensagem pronta e um segundo caminho. Quem usa passa as classes de moldura: a
+ * home, que revela os blocos por rolagem, dá `shell rv`; a página de Projeto já está na dela.
+ */
+import { rotuloDaCta, type Cta } from '../config';
+import { conversaNoWhatsApp } from '../contato/conversa';
 import Icone from './Icone.astro';
+
+interface Props extends Cta {
+  class?: string;
+}
+
+const { titulo, enfase, mensagem, segundoCaminho, class: classe } = Astro.props;
 ---
 
-<section class="shell cta rv">
+<section class:list={['cta', classe]} data-lugar="convite">
   <h2>
-    {cta.titulo} <em>{cta.enfase}</em>
+    {titulo} <em>{enfase}</em>
   </h2>
-  <a class="btn" href={cta.href}>
-    {cta.rotulo}
-    <Icone nome="seta" />
-  </a>
+  <div class="caminhos">
+    <a class="btn" href={conversaNoWhatsApp(mensagem)} target="_blank" rel="noopener">
+      {rotuloDaCta}
+      <Icone nome="whatsapp" />
+    </a>
+    <a class="segundo" href={segundoCaminho.href}>
+      {segundoCaminho.rotulo}
+    </a>
+  </div>
 </section>
 
 <style>
   .cta {
-    padding: clamp(70px, 12vh, 130px) 0;
+    padding-block: clamp(70px, 12vh, 130px);
     text-align: center;
   }
   .cta h2 {
@@ -24,11 +40,36 @@ import Icone from './Icone.astro';
     font-weight: 500;
     font-size: var(--fs-cta);
     line-height: 1.1;
-    max-width: 18ch;
+    max-width: 22ch;
     margin: 0 auto 28px;
   }
+  /* A segunda metade da frase muda de cor e, por isso, quebra inteira: a troca nunca cai no
+     meio de uma linha. */
   .cta h2 em {
+    display: inline-block;
     font-style: normal;
     color: var(--ink-soft);
+  }
+  .caminhos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px 28px;
+  }
+  .segundo {
+    padding: 12px 4px;
+    color: var(--ink);
+    text-underline-offset: 5px;
+    text-decoration-thickness: 1px;
+    transition: color 0.3s;
+  }
+  .segundo:hover {
+    color: var(--ink-soft);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .segundo {
+      transition: none;
+    }
   }
 </style>

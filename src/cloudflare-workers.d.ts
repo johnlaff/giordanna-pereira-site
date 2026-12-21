@@ -1,6 +1,6 @@
 /**
  * Os bindings do Worker que o código do site lê por `cloudflare:workers`, declarados à mão:
- * é um só, e o pacote de tipos inteiro da Cloudflare não se paga por ele. Tem de bater com o
+ * são dois, e o pacote de tipos inteiro da Cloudflare não se paga por eles. Tem de bater com o
  * `wrangler.jsonc`.
  */
 declare module 'cloudflare:workers' {
@@ -11,5 +11,6 @@ declare module 'cloudflare:workers' {
   export const env: {
     /** Ausente só fora do Worker; no `wrangler dev` a escrita é simulada. */
     CONTATO_ENVIOS?: DatasetDoAnalyticsEngine;
+    WHATSAPP_CLIQUES?: DatasetDoAnalyticsEngine;
   };
 }

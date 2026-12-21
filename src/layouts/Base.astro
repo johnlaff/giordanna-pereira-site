@@ -1,6 +1,7 @@
 ---
 /** Casca de toda página: head, fontes, cabeçalho, main e rodapé. */
 import { Font } from 'astro:assets';
+import ContarWhatsApp from '../components/ContarWhatsApp.astro';
 import Footer from '../components/Footer.astro';
 import Header, { type Secao } from '../components/Header.astro';
 import { caminhoDoCartao } from '../compartilhamento/cartoes';
@@ -82,5 +83,6 @@ const documentos = dadosEstruturados === undefined ? [] : [dadosEstruturados].fl
       <slot />
     </main>
     <Footer />
+    <ContarWhatsApp />
   </body>
 </html>

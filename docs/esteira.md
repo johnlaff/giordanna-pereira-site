@@ -65,10 +65,10 @@ zona, e por isso nenhuma delas vale lá).
 - **Rate limit das rotas do Worker** (Security → WAF → Rate limiting rules, uma regra no plano
   gratuito): se a requisição casar com `(starts_with(http.request.uri.path, "/api/"))`, contar
   por IP e, acima de **5 pedidos em 10 segundos**, **bloquear por 10 segundos** (o máximo do
-  plano gratuito), com a resposta padrão, que é 429. Cobre o formulário e o login do CMS, as
-  únicas rotas que invocam o Worker: o resto é estático, grátis e sem limite, e um pedido
-  bloqueado aqui não chega ao Worker nem conta na franquia do plano pago (até 2026-10-19 a regra
-  cobria só o `POST /api/contato`, com 3 pedidos). O formulário trata o 429 como qualquer recusa
+  plano gratuito), com a resposta padrão, que é 429. Cobre o formulário, a contagem de cliques no
+  WhatsApp e o login do CMS, as únicas rotas que invocam o Worker: o resto é estático, grátis e
+  sem limite, e um pedido bloqueado aqui não chega ao Worker nem conta na franquia do plano pago
+  (até 2026-10-19 a regra cobria só o `POST /api/contato`, com 3 pedidos). O formulário trata o 429 como qualquer recusa
   e mostra o e-mail alternativo (`tests/e2e/contato.spec.ts`). Verificação: seis pedidos
   seguidos para `/api/contato` na mesma conexão (`curl` com o URL repetido), o sexto com 429.
 - **Web Analytics** (Analytics & Logs → Web Analytics → Add a site, com o domínio): na zona
@@ -81,6 +81,15 @@ zona, e por isso nenhuma delas vale lá).
   (`POST /accounts/{conta}/analytics_engine/sql`, token com Account Analytics Read):
   `SELECT blob1 AS desfecho, SUM(_sample_interval) AS envios FROM contato_envios WHERE blob2 =
   'real' AND timestamp > NOW() - INTERVAL '90' DAY GROUP BY desfecho`.
+- **Cliques no WhatsApp** (ADR 0019): cada clique num link de conversa grava um ponto no dataset
+  `whatsapp_cliques`, também criado na primeira escrita. `blob1` é a página, `blob2` o lugar do
+  link (`topo`, `convite`, `canais` ou `rodape`) e `blob3` o domínio em que o site foi aberto,
+  que separa Produção das versões de preview. Consulta: `SELECT blob1 AS pagina, blob2 AS lugar,
+  SUM(_sample_interval) AS cliques FROM whatsapp_cliques WHERE blob3 =
+  'giordannapereira.arq.br' AND timestamp > NOW() - INTERVAL '90' DAY GROUP BY pagina, lugar`.
+- **Logs do Worker** (`observability` no `wrangler.jsonc`): guardam o que o código escreve no
+  console e as exceções. O log de cada pedido (`invocation_logs`) fica desligado, porque leva o IP
+  de quem envia o formulário ou clica no WhatsApp (ADR 0019).
 
 ### Domínio e e-mail
 

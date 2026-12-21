@@ -7,7 +7,7 @@ import Revelar from '../components/Revelar.astro';
 import Sobre from '../components/Sobre.astro';
 import { arquivoDoImg, variantesDoRetrato } from '../components/variantes';
 import { dadosDoPerfil, dadosDoWebSite } from '../compartilhamento/dados-estruturados';
-import { sobre } from '../config';
+import { cta, sobre } from '../config';
 import Base from '../layouts/Base.astro';
 
 if (Astro.site === undefined)
@@ -29,5 +29,5 @@ const retrato = {
   <Sobre />
   <Ferramentas />
   <Depoimentos />
-  <CTA />
+  <CTA {...cta} class="shell rv" />
 </Base>

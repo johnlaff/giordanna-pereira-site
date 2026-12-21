@@ -1,3 +1,4 @@
+import { conversaNoWhatsApp } from './contato/conversa.ts';
 import { MINIMO_DA_MENSAGEM } from './contato/mensagem.ts';
 
 /**
@@ -90,7 +91,7 @@ export const contatos: readonly Contato[] = [
   {
     tipo: 'whatsapp',
     rotulo: 'WhatsApp',
-    href: 'https://wa.me/5534999461403',
+    href: conversaNoWhatsApp('Oi, Giordanna! Vi o seu site e quero conversar com você.'),
     texto: '+55 34 99946-1403',
     externo: true,
   },
@@ -179,13 +180,35 @@ export const projetos = {
     'Os projetos de Giordanna Pereira: arquitetura, habitação de interesse social, interiores e documentação executiva, cada um com ficha técnica e galeria.',
 } as const;
 
-/** A CTA que fecha a home: o convite e o caminho para a Grade de projetos. */
-export const cta = {
-  titulo: 'Conheça mais',
-  enfase: 'do meu trabalho.',
-  rotulo: 'Ver projetos',
-  href: '/projetos',
-} as const;
+/**
+ * O convite que fecha uma página: a frase em duas partes, a mensagem que o botão deixa escrita
+ * no WhatsApp e um segundo caminho, para quem ainda não quer conversar.
+ */
+export type Cta = {
+  titulo: string;
+  enfase: string;
+  mensagem: string;
+  segundoCaminho: { rotulo: string; href: string };
+};
+
+/** O que o botão da CTA diz, na home e nos Projetos. */
+export const rotuloDaCta = 'Conversar no WhatsApp';
+
+/** A CTA que fecha a home: a conversa e o caminho para a Grade de projetos. */
+export const cta: Cta = {
+  titulo: 'Vamos conversar',
+  enfase: 'sobre o seu projeto?',
+  mensagem: 'Oi, Giordanna! Vi o seu site e quero conversar sobre um projeto.',
+  segundoCaminho: { rotulo: 'Ver projetos', href: '/projetos' },
+};
+
+/** A CTA que fecha a página de um Projeto, com o nome dele na mensagem. */
+export const ctaDoProjeto = (projeto: string): Cta => ({
+  titulo: 'Pensando em um projeto',
+  enfase: 'para o seu espaço?',
+  mensagem: `Oi, Giordanna! Vi o projeto ${projeto} no seu site e quero conversar sobre o meu.`,
+  segundoCaminho: { rotulo: 'Escrever pelo formulário', href: '/contato' },
+});
 
 /**
  * A página de contato: o cabeçalho, os dois blocos e tudo o que o formulário escreve na tela.
@@ -227,7 +250,7 @@ export const contato = {
      * como pedir para apagar. É o único texto da página que o Preview não tem.
      */
     privacidade:
-      'Nome, e-mail, WhatsApp e mensagem chegam só à caixa de e-mail de Giordanna, servem apenas para responder a você e não vão para lista nem cadastro. Para apagá-los, peça por qualquer canal desta página.',
+      'Nome, e-mail, WhatsApp e mensagem chegam só à caixa de e-mail de Giordanna, servem apenas para responder a você e não vão para lista nem cadastro. Para apagá-los, peça por qualquer canal desta página. O site conta quantas vezes o link do WhatsApp é aberto, sem registrar quem abriu.',
     enviar: 'Enviar mensagem',
     enviando: 'Enviando…',
     nota: 'Resposta em até dois dias úteis.',
