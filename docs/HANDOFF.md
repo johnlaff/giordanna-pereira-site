@@ -41,7 +41,7 @@ Documento de decisão completo (análise de mercado 2026, comparações, fontes)
 - **Depoimento**: card do carrossel infinito (clones nas duas pontas, setas laterais, sem pontos, arrastar com mouse só pela superfície do card, texto selecionável). Dois cards são placeholders aguardando texto (Valquiria, Mariana).
 - **Ficha técnica**: bloco "Detalhes do projeto" com LOCAL / ANO / ÁREA / EQUIPE.
 - **Véu**: transição entre páginas (no Astro vira View Transitions nativas).
-- **Home**: hero (render do Vitalis a 106% com Ken Burns), Sobre (retrato com moldura, formação, credenciais), Ferramentas (níveis), Depoimentos, CTA. (Desde o ADR 0020: hero, Serviços, Sobre, Depoimentos, Ferramentas, CTA.)
+- **Home**: hero (render do Vitalis a 106% com Ken Burns), Sobre (retrato com moldura, formação, credenciais), Ferramentas (níveis), Depoimentos, CTA.
 - **Contato**: formulário (nome, e-mail, WhatsApp opcional, assunto, mensagem, consentimento LGPD, honeypot `empresa`) + contatos (WhatsApp, LinkedIn, Behance, e-mail).
 - **Preview**: o arquivo único de referência. **Produção**: o site Astro.
 

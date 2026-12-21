@@ -9,11 +9,9 @@ import { lerProjetos } from '../../src/compartilhamento/integracao.ts';
 import {
   dadosDoPerfil,
   dadosDoProjeto,
-  dadosDoServico,
   dadosDoWebSite,
   jsonLd,
 } from '../../src/compartilhamento/dados-estruturados.ts';
-import { servicos } from '../../src/servicos.ts';
 import { errosDeJsonLd } from '../schema-org.ts';
 
 const site = new URL('https://giordannapereira.arq.br');
@@ -80,23 +78,9 @@ test('o site tem um Cartão por rota pública, na ordem do sitemap', () => {
       'og/projetos.jpg',
       'og/projetos/edificio-vitalis.jpg',
       'og/projetos/mirante-cestes.jpg',
-      'og/servicos.jpg',
-      'og/servicos/interiores-de-apartamento.jpg',
-      'og/servicos/reforma-de-apartamento.jpg',
-      'og/servicos/consultoria-on-line.jpg',
-      'og/servicos/executivo-e-bim-para-escritorios.jpg',
       'og/contato.jpg',
     ],
   );
-});
-
-test('o Cartão de um Serviço usa a imagem do primeiro Projeto de exemplo que ainda está no site', () => {
-  // `entre-tons`, o primeiro exemplo de Interiores, saiu do CMS: vale o seguinte.
-  const cartao = cartoesDoSite([
-    projeto('quarto-bosque-encantado', { capa: 'src/assets/001.webp' }),
-  ]).find(({ arquivo }) => arquivo === 'og/servicos/interiores-de-apartamento.jpg');
-  assert.equal(cartao?.fundo, 'src/assets/001.webp');
-  assert.equal(cartao?.titulo, 'Interiores de apartamento novo');
 });
 
 test('a Grade leva a Capa do primeiro Projeto na Ordem', () => {
@@ -109,8 +93,7 @@ test('a Grade leva a Capa do primeiro Projeto na Ordem', () => {
 });
 
 test('a home abre com o hero e o contato com a chamada da página', () => {
-  const cartoes = cartoesDoSite([]);
-  const [home, contato] = [cartoes[0], cartoes.at(-1)];
+  const [home, , contato] = cartoesDoSite([]);
   assert.equal(home?.fundo, 'src/assets/hero.webp');
   assert.equal(home?.titulo, 'Espaços projetados');
   assert.equal(home?.enfase, 'para viver.');
@@ -303,18 +286,4 @@ test('a imagem que o CMS grava a partir da raiz do projeto chega ao Cartão como
       galeria: ['src/assets/casa-render.webp', 'src/assets/casa-prancha.webp'],
     },
   );
-});
-
-test('cada Serviço é um Service prestado por Giordanna, na área que ele atende', () => {
-  for (const servico of servicos) {
-    const dados = dadosDoServico(servico, site);
-    assert.deepEqual(errosDeJsonLd(dados), [], servico.slug);
-    assert.equal(dados.url, `https://giordannapereira.arq.br/servicos/${servico.slug}`);
-    assert.equal(dados.provider['@id'], 'https://giordannapereira.arq.br/#giordanna');
-  }
-  const reforma = servicos.find(({ slug }) => slug === 'reforma-de-apartamento')!;
-  assert.deepEqual(dadosDoServico(reforma, site).areaServed, [
-    { '@type': 'City', name: 'Uberlândia, MG' },
-    { '@type': 'City', name: 'Araxá, MG' },
-  ]);
 });

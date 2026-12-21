@@ -11,8 +11,7 @@
 // A extensão é explícita porque o teste de unidade carrega este módulo pelo runner do Node.
 import { contato, hero, pessoa, projetos as grade } from '../config.ts';
 import { capaDe } from '../content.schema.ts';
-import { rotaDoProjeto, rotaDoServico } from '../rotas.ts';
-import { paginaDeServicos, servicos, type Servico } from '../servicos.ts';
+import { rotaDoProjeto } from '../rotas.ts';
 
 export type Cartao = {
   /** Onde o Cartão é publicado, relativo à raiz do site. */
@@ -55,18 +54,9 @@ const fundoDe = (projeto: ProjetoDoCartao): { fundo?: string } => {
   return fundo === undefined ? {} : { fundo };
 };
 
-/** O fundo de um Serviço é a imagem do primeiro Projeto que o mostra e ainda está no site. */
-const fundoDoServico = (servico: Servico, projetos: readonly ProjetoDoCartao[]) => {
-  const exemplo = servico.projetos
-    .map((slug) => projetos.find(({ id }) => id === slug))
-    .find((projeto) => projeto !== undefined);
-  return exemplo === undefined ? {} : fundoDe(exemplo);
-};
-
 /**
- * Os Cartões do site, na ordem do sitemap: a home, a Grade, cada Projeto, os Serviços e o
- * contato. Os Projetos chegam já na Ordem, com as imagens como caminhos relativos à raiz do
- * projeto.
+ * Os Cartões do site, na ordem do sitemap: a home, a Grade, cada Projeto e o contato. Os
+ * Projetos chegam já na Ordem, com as imagens como caminhos relativos à raiz do projeto.
  *
  * A home e o contato usam os renders do Preview; a Grade, a Capa do Projeto que a abre.
  */
@@ -90,19 +80,6 @@ export const cartoesDoSite = (projetos: readonly ProjetoDoCartao[]): Cartao[] =>
     ...fundoDe(projeto),
     olho: projeto.data.tipo,
     titulo: projeto.data.titulo,
-  })),
-  {
-    arquivo: arquivoDoCartao('/servicos'),
-    ...(servicos[0] === undefined ? {} : fundoDoServico(servicos[0], projetos)),
-    titulo: paginaDeServicos.titulo,
-    subtitulo: paginaDeServicos.resumo,
-  },
-  ...servicos.map((servico) => ({
-    arquivo: arquivoDoCartao(rotaDoServico(servico.slug)),
-    ...fundoDoServico(servico, projetos),
-    olho: paginaDeServicos.titulo,
-    titulo: servico.nome,
-    corpo: 70,
   })),
   {
     arquivo: arquivoDoCartao('/contato'),

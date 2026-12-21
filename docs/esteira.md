@@ -83,7 +83,7 @@ zona, e por isso nenhuma delas vale lá).
   'real' AND timestamp > NOW() - INTERVAL '90' DAY GROUP BY desfecho`.
 - **Cliques no WhatsApp** (ADR 0019): cada clique num link de conversa grava um ponto no dataset
   `whatsapp_cliques`, também criado na primeira escrita. `blob1` é a página, `blob2` o lugar do
-  link (`topo`, `inicio`, `convite`, `canais` ou `rodape`) e `blob3` o domínio em que o site foi aberto,
+  link (`topo`, `convite`, `canais` ou `rodape`) e `blob3` o domínio em que o site foi aberto,
   que separa Produção das versões de preview. Consulta: `SELECT blob1 AS pagina, blob2 AS lugar,
   SUM(_sample_interval) AS cliques FROM whatsapp_cliques WHERE blob3 =
   'giordannapereira.arq.br' AND timestamp > NOW() - INTERVAL '90' DAY GROUP BY pagina, lugar`.

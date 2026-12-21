@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test';
 import { caminhoDaChave, chaveIndexNow } from '../../src/indexnow.ts';
-import { rota404, rotas } from './rotas.ts';
+import { projetos } from './projetos.ts';
 
-const ESPERADAS = rotas.filter((rota) => rota !== rota404);
+const ESPERADAS = ['/', '/projetos', ...projetos.map(({ rota }) => rota), '/contato'];
 
 const caminhosDoSitemap = (xml: string) =>
   [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => new URL(url ?? '').pathname);

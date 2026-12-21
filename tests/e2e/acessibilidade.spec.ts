@@ -10,15 +10,13 @@ for (const rota of rotas) {
     await page.goto(rota);
     // O axe julga a página assentada. Um bloco `.rv` acima da dobra — os dois do contato — sobe
     // e aparece logo ao carregar, e no meio da transição a cor dele ainda está misturada com o
-    // fundo: medido ali, o contraste sai falso. O mesmo vale para o texto e o botão do hero, que
-    // entram por animação. As que não têm fim (a imagem do hero, a dica de rolagem) não contam.
+    // fundo: medido ali, o contraste sai falso. Só as transições contam; as animações sem fim
+    // da home (o hero, o carrossel) não terminam nunca.
     await page.waitForFunction(() =>
       document
         .getAnimations()
         .every(
-          (animacao) =>
-            animacao.playState !== 'running' ||
-            animacao.effect?.getComputedTiming().iterations === Infinity,
+          (animacao) => !(animacao instanceof CSSTransition) || animacao.playState !== 'running',
         ),
     );
     const resultado = await new AxeBuilder({ page }).withTags(tags).analyze();

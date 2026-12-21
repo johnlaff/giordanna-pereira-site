@@ -6,7 +6,7 @@
 import { prefetchDe } from '../rotas';
 import Marca from './Marca.astro';
 
-export type Secao = 'home' | 'servicos' | 'projetos' | 'contato';
+export type Secao = 'home' | 'projetos' | 'contato';
 
 interface Props {
   secao?: Secao | undefined;
@@ -17,7 +17,6 @@ const { secao, hero = false } = Astro.props;
 
 const itens: { secao: Secao; href: string; rotulo: string }[] = [
   { secao: 'home', href: '/', rotulo: 'Home' },
-  { secao: 'servicos', href: '/servicos', rotulo: 'Serviços' },
   { secao: 'projetos', href: '/projetos', rotulo: 'Projetos' },
   { secao: 'contato', href: '/contato', rotulo: 'Contato' },
 ];
@@ -154,15 +153,6 @@ const itens: { secao: Secao; href: string; rotulo: string }[] = [
     .nav a {
       font-size: 11px;
       letter-spacing: 0.16em;
-    }
-  }
-  /* Em 320 px os quatro itens só cabem mais juntos. */
-  @media (max-width: 350px) {
-    .nav {
-      gap: 14px;
-    }
-    .nav a {
-      letter-spacing: 0.1em;
     }
   }
 </style>

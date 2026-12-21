@@ -1,25 +1,30 @@
 ---
 /**
- * A CTA que fecha a home, os Projetos e os Serviços: o convite, o botão que abre a conversa no
+ * A CTA que fecha a home e a página de cada Projeto: o convite, o botão que abre a conversa no
  * WhatsApp com a mensagem pronta e um segundo caminho. Quem usa passa as classes de moldura: a
  * home, que revela os blocos por rolagem, dá `shell rv`; a página de Projeto já está na dela.
  */
-import type { Cta } from '../config';
-import BotaoDaConversa from './BotaoDaConversa.astro';
+import { rotuloDaCta, type Cta } from '../config';
+import { conversaNoWhatsApp } from '../contato/conversa';
+import Icone from './Icone.astro';
 
 interface Props extends Cta {
   class?: string;
 }
 
-const { titulo, enfase, mensagem, segundoCaminho, class: classe } = Astro.props;
+const { titulo, enfase, apoio, mensagem, segundoCaminho, class: classe } = Astro.props;
 ---
 
 <section class:list={['cta', classe]} data-lugar="convite">
   <h2>
     {titulo} <em>{enfase}</em>
   </h2>
+  {apoio && <p>{apoio}</p>}
   <div class="caminhos">
-    <BotaoDaConversa mensagem={mensagem} />
+    <a class="btn" href={conversaNoWhatsApp(mensagem)} target="_blank" rel="noopener">
+      {rotuloDaCta}
+      <Icone nome="whatsapp" />
+    </a>
     <a class="segundo" href={segundoCaminho.href}>
       {segundoCaminho.rotulo}
     </a>
@@ -45,6 +50,13 @@ const { titulo, enfase, mensagem, segundoCaminho, class: classe } = Astro.props;
     display: inline-block;
     font-style: normal;
     color: var(--ink-soft);
+  }
+  .cta p {
+    max-width: 44ch;
+    margin: -10px auto 30px;
+    font-size: var(--fs-lead);
+    color: var(--ink-soft);
+    text-wrap: balance;
   }
   .caminhos {
     display: flex;
