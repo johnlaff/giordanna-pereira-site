@@ -11,5 +11,3 @@ As skills falam em cinco papéis canônicos de triagem. Este arquivo mapeia cada
 | `wontfix`                  | `wontfix`            | Não será tratada                              |
 
 Quando uma skill mencionar um papel (ex.: "aplique a label de triagem AFK-ready"), use a string correspondente da coluna da direita.
-
-Edite a coluna da direita para casar com o vocabulário que o repo realmente usa.

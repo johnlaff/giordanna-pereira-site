@@ -2,7 +2,7 @@
 
 Data: 18/09/2026 · Autor da passagem: sessão Claude (Cowork) que construiu o preview · Destino: sessão Claude Code no repositório `johnlaff/giordanna-pereira-site`.
 
-Este arquivo é a única leitura obrigatória para começar. Ele foi escrito para alimentar, nesta ordem, as skills do plugin `mattpocock-skills`: `/setup-matt-pocock-skills` → `/grill-with-docs` (`CONTEXT.md` e `docs/adr/`) → `/to-spec` (issue #3) → `/to-tickets` (§6) → `/implement`, um ticket por sessão pela fronteira.
+> **Registro histórico.** Este é o documento de passagem de 18/09/2026, do Preview para o repositório. A spec #3 e todos os tickets da §6 estão fechados, e o site está no ar desde 24/09/2026. O que vale hoje está no `CLAUDE.md`, no `GLOSSARY.md`, nos ADRs e em `docs/esteira.md`; onde este arquivo disser outra coisa, eles vencem. Continuam úteis a §7 (o que só muda a pedido da Giordanna), a §9 (defeitos que não podem voltar), a §10 (conteúdo que falta) e a §12 (resoluções que o código cita). Os números das seções são citados em comentários do código: não os renumere.
 
 ---
 
@@ -28,7 +28,7 @@ Documento de decisão completo (análise de mercado 2026, comparações, fontes)
 | `tests/*.js` | suíte Playwright do preview (ver §8) | migrar para `tests/` do Astro, apontando para o dev server |
 | `og/*.jpg` | 12 imagens Open Graph 1200×630 (home, contato, uma por projeto) | `public/og/` |
 
-## 3. Glossário (para `CONTEXT.md`)
+## 3. Glossário (a versão atual é o `GLOSSARY.md`)
 
 - **Projeto**: uma obra do portfólio. Tem **ficha** (local, ano, área, equipe, ferramentas), **descrição**, **capa** e **galeria**.
 - **Capa**: imagem do card na grade de projetos. Nem sempre é a primeira da galeria (ex.: Vitalis usa `vitalis-torre-sky` como capa e `hero` como primeira da galeria).
@@ -174,7 +174,7 @@ Depoimentos de Valquiria e Mariana · imagens do Mirante CESTES · logo definiti
 
 ## 12. Resoluções do `/grill-with-docs` (insumo do `/to-spec` e do `/to-tickets`)
 
-Glossário em `CONTEXT.md`; decisões estruturais em `docs/adr/`. O que segue é nível de spec e ticket.
+Glossário em `GLOSSARY.md`; decisões estruturais em `docs/adr/`. O que segue é nível de spec e ticket.
 
 - **Publicação pelo CMS** (ADR 0002): ruleset de `main` exige PR + checks com bypass para o papel write; "bloquear force push" e "restringir exclusão" sem bypass. CI roda também em push direto em `main`. `config.yml` marca obrigatórios com `required: true` e valida padrões de área e ano no formulário; o schema Zod é a segunda barreira.
 - **URLs** (ADR 0003): `/projetos` e `/projetos/<slug>`. A suíte migra com as rotas novas a partir de #6; não há redirect a manter.
