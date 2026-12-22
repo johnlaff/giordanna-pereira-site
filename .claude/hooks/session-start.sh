@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 # Prepara o container das sessões do Claude Code na web para compilar e testar o site.
+# Roda como gancho de SessionStart (.claude/settings.json). As threads de projeto do claude.ai
+# não executam ganchos do repositório: nelas, quem chama este script é o ambiente de nuvem.
 # Duas coisas faltam lá, nenhuma delas do repositório: o container vem com Node 22, e o
 # Chromium que ele traz pré-instalado é de outra versão do Playwright. Sem a primeira o
 # `pnpm build` não roda; sem a segunda todo teste e2e que abre navegador falha com
