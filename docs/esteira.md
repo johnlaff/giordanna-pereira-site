@@ -43,7 +43,7 @@ O Worker `giordanna-pereira-site` está ligado ao repositório pelo Workers Buil
 | Variável de build `PNPM_VERSION`        | igual ao `packageManager` do `package.json`                       |
 | Builds for non-production branches      | ligado                                                            |
 
-`PNPM_VERSION` existe porque a imagem do Workers Builds traz pnpm 10 por padrão, e `pnpm-workspace.yaml` usa chaves do pnpm 11 (`allowBuilds`): sem ela o `sharp` não roda o script de instalação e o build de imagens quebra. Node vem de `.node-version`. O `wrangler deploy` na raiz é correto porque o adapter grava o redirecionamento para `dist/client/wrangler.json`.
+`PNPM_VERSION` existe porque a imagem do Workers Builds traz pnpm 10 por padrão, e `pnpm-workspace.yaml` usa chaves que só existem do pnpm 11 em diante (`allowBuilds`): sem ela o `sharp` não roda o script de instalação e o build de imagens quebra. Node vem de `.node-version`. O `wrangler deploy` na raiz é correto porque o adapter grava o redirecionamento para `dist/client/wrangler.json`.
 
 ### Aviso ao Bing: IndexNow
 
@@ -144,7 +144,7 @@ Segredos e variáveis do Worker (Resend, Turnstile, autenticador do Sveltia) fic
 
 Dois rulesets, versionados em `.github/rulesets/` e aplicados pela API do GitHub. São dois porque o bypass é por ruleset e o ADR 0002 pede bypass para o papel write só nas regras de PR e checks:
 
-- `main: PR e checks`: exige pull request (zero aprovações, threads resolvidas, merge só por squash) e os cinco checks do CI. Bypass para o papel **write**, pensado para quem publica pelo CMS. Na prática ele vale também para a conta de admin do João: a API responde `current_user_can_bypass: always` para ela (conferido em 2026-09-26), e as sessões do Claude Code na web agem com essa conta. Um merge direto por ela passa mesmo com o CI vermelho. Por convenção o Claude só liga o auto-merge, que espera o ruleset ser cumprido; é a única ferramenta de merge pré-aprovada em `.claude/settings.json`, e um merge direto continua pedindo a palavra do João.
+- `main: PR e checks`: exige pull request (zero aprovações, threads resolvidas, merge só por squash) e os cinco checks do CI. Bypass para o papel **write**, pensado para quem publica pelo CMS. Na prática ele vale também para a conta de admin do João: a API responde `current_user_can_bypass: always` para ela (conferido em 2026-09-26), e as sessões do Claude Code na web agem com essa conta. Um merge direto por ela passa mesmo com o CI vermelho. Por convenção o Claude só liga o auto-merge, que espera o ruleset ser cumprido; um merge direto pede a palavra do João. As threads de projeto do claude.ai não aplicam o `.claude/settings.json` do repositório (nem permissões, nem o gancho): quem as prepara é o script do ambiente de nuvem.
 - `main: histórico`: bloqueia force push e exclusão da branch. Sem bypass para ninguém.
 
 Aplicar ou atualizar:
