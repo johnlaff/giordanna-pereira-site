@@ -15,8 +15,9 @@ Antes do PR rode `pnpm check` e `pnpm test:unit`; some `pnpm build` e `pnpm test
 
 ## Regras
 
+- **Objetivos**: o site serve a três que valem juntos (João, 2026-12-21): a Giordanna captar clientes, receber propostas de emprego e ter currículo e portfólio para se candidatar a vagas. Nenhuma mudança favorece um enfraquecendo os outros.
 - **Conteúdo**: o schema em `src/content.schema.ts` é a verdade, e `src/admin/configuracao.ts` (o formulário do CMS) muda junto com ele. Campos em pt-BR sem acento; `descricao` é texto simples e nenhum campo aceita HTML. Campo ou imagem faltando quebra o build; `ordem` repetida, de propósito, só desempata pelo nome do arquivo, porque a Giordanna não vê uma publicação que falhou.
-- **O que é da Giordanna**: capas, ordem dos Projetos e textos que ela já revisou mudam só a pedido dela. Em toda galeria, renders primeiro e pranchas por último.
+- **O que é da Giordanna**: capas, ordem dos Projetos e textos que ela já revisou (hero, Sobre, Depoimentos e a ordem deles) mudam só a pedido dela. Os Serviços de `src/servicos.ts` prometem um trabalho em nome dela: sem preço, e só mudam com a aprovação dela (ADR 0020). Em toda galeria, renders primeiro e pranchas por último.
 - **Imagens**: as de `src/assets/` são redimensionamentos determinísticos dos originais do Drive, sem retoque, em WebP de até 7680 px (ADR 0015).
 - **Rede e CSP**: o site público só fala com o próprio domínio, o Turnstile e o beacon do Web Analytics. O Astro gera a CSP, então `style` e script inline escritos à mão são bloqueados. `/admin` tem CSP própria, mais larga (ADR 0014).
 - **Testes**: toda correção vem com teste. Os seams já estão combinados com o João, use-os sem pedir confirmação: a página construída (`tests/e2e/`) e os dados e funções puras (`tests/unit/`).
@@ -41,7 +42,7 @@ PRs curtos, com squash em `main`, que publica em Produção; cada PR ganha uma p
 - `docs/adr/`: o porquê das decisões. Antes de mudar uma área que um ADR cobre; o nome do arquivo diz qual.
 - `docs/esteira.md`: CI, deploy, painel da Cloudflare, e-mail, login do CMS, rulesets e Renovate.
 - `docs/HANDOFF.md`, §9: defeitos já corrigidos na galeria, no carrossel, no lightbox, na grade e no hero. Antes de mexer neles. O resto do arquivo é registro histórico.
-- `docs/reference/site-final.html`: o Preview aprovado. Numa mudança visual, compare a rota em 1440, 1024, 768 e 375 px. Diferenças aceitas: URLs reais, fontes self-hosted, View Transitions nativas e a CTA do WhatsApp, que fecha também cada Projeto (ADR 0019).
+- `docs/reference/site-final.html`: o Preview aprovado. Numa mudança visual, compare a rota em 1440, 1024, 768 e 375 px. Diferenças aceitas: URLs reais, fontes self-hosted, View Transitions nativas, a CTA do WhatsApp, que fecha também cada Projeto (ADR 0019), a página de Serviços, os três Projetos na home e os dois caminhos no hero (ADR 0020).
 
 ## Agent skills
 

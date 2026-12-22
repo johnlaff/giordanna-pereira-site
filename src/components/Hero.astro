@@ -1,7 +1,8 @@
 ---
 /**
- * Hero da home: o render do Edifício Vitalis em tela cheia, com o título, o atalho para as
- * redes e a faixa de rodapé com a dica de rolagem e a legenda do render.
+ * Hero da home: o render do Edifício Vitalis em tela cheia, com o título, os dois caminhos (os
+ * projetos e a Conversa), o atalho para as redes e a faixa de rodapé com a dica de rolagem e a
+ * legenda do render.
  *
  * A imagem é maior que a tela de propósito — 106% de largura por 112% de altura, recuada pela
  * margem negativa — para o Ken Burns aproximar sem nunca descobrir a borda. Ela é a maior
@@ -11,7 +12,8 @@
  */
 import { Picture } from 'astro:assets';
 import heroImagem from '../assets/hero.webp';
-import { contatos, hero } from '../config';
+import { contatos, hero, rotuloDaConversa } from '../config';
+import { conversaNoWhatsApp } from '../contato/conversa';
 import { qualidadeDeImagem } from '../imagens';
 import Icone from './Icone.astro';
 ---
@@ -54,6 +56,20 @@ import Icone from './Icone.astro';
       <br /> <em>{hero.enfase}</em>
     </h1>
     <p class="hero-sub">{hero.subtitulo}</p>
+    <div class="hero-caminhos" data-lugar="inicio">
+      <a class="btn" href={hero.projetos.href}>
+        {hero.projetos.rotulo}
+        <Icone nome="seta" />
+      </a>
+      <a
+        class="hero-segundo"
+        href={conversaNoWhatsApp(hero.mensagem)}
+        target="_blank"
+        rel="noopener"
+      >
+        {rotuloDaConversa}
+      </a>
+    </div>
   </div>
   <div class="hero-foot">
     <span class="scrollcue">
@@ -154,6 +170,35 @@ import Icone from './Icone.astro';
     max-width: 44ch;
     font-size: var(--fs-lead);
     color: rgba(242, 239, 233, 0.92);
+  }
+  .hero-content > :nth-child(3) {
+    animation-delay: 0.2s;
+  }
+  .hero-caminhos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 28px;
+    margin-top: clamp(20px, 3.4vh, 34px);
+  }
+  /* Sobre o render escuro o botão se inverte: papel no fundo, tinta no texto. */
+  .hero-caminhos .btn {
+    background: var(--paper);
+    color: var(--navy-deep);
+  }
+  .hero-caminhos .btn:hover {
+    background: var(--sand);
+  }
+  .hero-segundo {
+    padding: 12px 0;
+    color: var(--paper);
+    text-underline-offset: 5px;
+    text-decoration-thickness: 1px;
+    text-decoration-color: var(--sand);
+    transition: text-decoration-color 0.3s;
+  }
+  .hero-segundo:hover {
+    text-decoration-color: currentColor;
   }
   .hero-foot {
     z-index: 2;
@@ -314,6 +359,7 @@ import Icone from './Icone.astro';
     .rail {
       animation: none;
     }
+    .hero-segundo,
     .rail a,
     .rail a span {
       transition: none;

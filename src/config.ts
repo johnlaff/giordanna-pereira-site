@@ -87,11 +87,17 @@ export type Contato = {
   externo: boolean;
 };
 
+/**
+ * O que a Conversa já traz escrito quando não parte de um Projeto. Não diz o assunto, porque
+ * quem escreve pode ser cliente, escritório ou empresa com uma vaga.
+ */
+const mensagemDoSite = 'Oi, Giordanna! Vi o seu site e quero conversar com você.';
+
 export const contatos: readonly Contato[] = [
   {
     tipo: 'whatsapp',
     rotulo: 'WhatsApp',
-    href: conversaNoWhatsApp('Oi, Giordanna! Vi o seu site e quero conversar com você.'),
+    href: conversaNoWhatsApp(mensagemDoSite),
     texto: '+55 34 99946-1403',
     externo: true,
   },
@@ -128,6 +134,9 @@ export const hero = {
   enfase: 'para viver.',
   subtitulo:
     'Arquiteta e Urbanista e Técnica em Edificações, integrando metodologia BIM do estudo preliminar ao detalhamento executivo.',
+  /** Os dois caminhos sob o texto: o trabalho dela, que todo visitante quer ver, e a conversa. */
+  projetos: { rotulo: 'Ver projetos', href: '/projetos' },
+  mensagem: mensagemDoSite,
   /** Descrição do render para quem não vê a imagem de fundo. */
   alt: 'Render do Edifício Vitalis: fachada curva com brises de madeira entre árvores.',
   legenda: 'Edifício Vitalis, projeto acadêmico na UFU · Uberlândia, MG',
@@ -178,36 +187,47 @@ export const projetos = {
   chamada: `${resumoDosProjetos} Cada projeto com sua ficha técnica e\u00a0galeria.`,
   descricao:
     'Os projetos de Giordanna Pereira: arquitetura, habitação de interesse social, interiores e documentação executiva, cada um com ficha técnica e galeria.',
+  /** O link que leva dos primeiros Projetos, na home, à Grade inteira. */
+  verTodos: 'Ver todos',
 } as const;
 
 /**
- * O convite que fecha uma página: a frase em duas partes, a mensagem que o botão deixa escrita
- * no WhatsApp e um segundo caminho, para quem ainda não quer conversar.
+ * O convite que fecha uma página: a frase em duas partes, um apoio opcional, a mensagem que o
+ * botão deixa escrita no WhatsApp e um segundo caminho, para quem ainda não quer conversar.
+ *
+ * Quem o lê pode ser um cliente, um escritório ou quem está contratando: nem a frase nem a
+ * mensagem supõem qual dos três.
  */
 export type Cta = {
   titulo: string;
   enfase: string;
+  apoio?: string;
   mensagem: string;
   segundoCaminho: { rotulo: string; href: string };
 };
 
-/** O que o botão da CTA diz, na home e nos Projetos. */
-export const rotuloDaCta = 'Conversar no WhatsApp';
+/** O que diz o link da Conversa escrito por extenso, no hero e na CTA. */
+export const rotuloDaConversa = 'Conversar no WhatsApp';
 
-/** A CTA que fecha a home: a conversa e o caminho para a Grade de projetos. */
+/** Para quem prefere e-mail, LinkedIn ou formulário à Conversa. */
+const outrosContatos = { rotulo: 'Ver outros contatos', href: '/contato' };
+
+/** A CTA que fecha a home e os Serviços. */
 export const cta: Cta = {
-  titulo: 'Vamos conversar',
-  enfase: 'sobre o seu projeto?',
-  mensagem: 'Oi, Giordanna! Vi o seu site e quero conversar sobre um projeto.',
-  segundoCaminho: { rotulo: 'Ver projetos', href: '/projetos' },
+  titulo: 'Vamos trabalhar',
+  enfase: 'juntos?',
+  apoio:
+    'Um projeto para o seu espaço, uma parceria com o seu escritório ou uma vaga na sua\u00a0equipe.',
+  mensagem: mensagemDoSite,
+  segundoCaminho: outrosContatos,
 };
 
 /** A CTA que fecha a página de um Projeto, com o nome dele na mensagem. */
 export const ctaDoProjeto = (projeto: string): Cta => ({
-  titulo: 'Pensando em um projeto',
-  enfase: 'para o seu espaço?',
-  mensagem: `Oi, Giordanna! Vi o projeto ${projeto} no seu site e quero conversar sobre o meu.`,
-  segundoCaminho: { rotulo: 'Escrever pelo formulário', href: '/contato' },
+  titulo: 'Gostou do projeto?',
+  enfase: 'Vamos conversar.',
+  mensagem: `Oi, Giordanna! Vi o projeto ${projeto} no seu site e quero conversar com você.`,
+  segundoCaminho: outrosContatos,
 });
 
 /**
@@ -237,7 +257,7 @@ export const contato = {
       assunto: { rotulo: 'Assunto', vazio: 'Selecione', erro: 'Escolha um assunto.' },
       mensagem: {
         rotulo: 'Mensagem',
-        erro: `Conte um pouco sobre o projeto (pelo menos ${MINIMO_DA_MENSAGEM} caracteres).`,
+        erro: `Conte um pouco mais (pelo menos ${MINIMO_DA_MENSAGEM} caracteres).`,
       },
       consentimento: {
         rotulo:
