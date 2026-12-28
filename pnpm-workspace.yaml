@@ -28,6 +28,11 @@ overrides:
   # vite-plugin da Cloudflare traz o 8.22.0. Tirar quando os dois pedirem o 8.23 ou mais.
   miniflare>ws: ^8.23.3
   '@cloudflare/vite-plugin>ws': ^8.23.3
+  # domutils <=4.0.2 (GHSA-42h4-gpjh-8xhf e GHSA-67qx-9g9r-35qr, CPU esgotada por documentos muito
+  # aninhados): o svgo do Astro e do Sveltia usa o css-select 6, que pede o domutils 3, sem versão
+  # corrigida. O svgo passa o próprio adapter ao css-select, e o domutils nem chega a rodar. Tirar
+  # quando o svgo pedir o css-select 7.
+  css-select>domutils: ^4.1.2
   tmp: '>=0.2.7'
   # O emnapi fica na 1: a binding wasm do rolldown pede o 2.0.0-beta, o pnpm o repassa como
   # peer ao @astrojs/check, e com ele o `astro check` não carrega.
