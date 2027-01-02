@@ -15,7 +15,7 @@ export const conversaNoWhatsApp = (mensagem: string): string =>
   `${inicioDaConversa}?text=${encodeURIComponent(mensagem)}`;
 
 /** Onde um link de conversa mora na página: é o que o `data-lugar` do bloco diz. */
-export const lugares = ['topo', 'convite', 'canais', 'rodape'] as const;
+export const lugares = ['topo', 'inicio', 'convite', 'canais', 'rodape'] as const;
 export type Lugar = (typeof lugares)[number];
 
 /** O endpoint que recebe o aviso. */

@@ -1,7 +1,7 @@
 /**
  * Os dados estruturados (JSON-LD, vocabulário do schema.org) que o buscador lê nas páginas:
- * a home como `ProfilePage` de Giordanna, que é a `Person`, e o site como `WebSite`, e cada
- * Projeto como `CreativeWork` na sua página. As três citam Giordanna pelo mesmo `@id`, para o
+ * a home como `ProfilePage` de Giordanna, que é a `Person`, e o site como `WebSite`, cada
+ * Projeto como `CreativeWork` na sua página e os Serviços como `Service`. Todos citam Giordanna pelo mesmo `@id`, para o
  * buscador e as IAs juntarem tudo numa pessoa só.
  *
  * As URLs saem de `site`, a forma canônica (ADR 0007), como no sitemap e no Compartilhe. As
@@ -13,6 +13,7 @@
 // A extensão é explícita porque o teste de unidade carrega este módulo pelo runner do Node.
 import { contatos, emailExibido, marca, pessoa, site as dadosDoSite } from '../config.ts';
 import { rotaDoProjeto } from '../rotas.ts';
+import { servicos } from '../servicos.ts';
 import { caminhoDoCartao } from './cartoes.ts';
 
 /** Os perfis de Giordanna fora do site. O WhatsApp é um canal, não um perfil. */
@@ -146,6 +147,26 @@ export const dadosDoProjeto = (
     inLanguage: 'pt-BR',
   };
 };
+
+/**
+ * Os Serviços da página `/servicos`, com Giordanna como quem os presta e onde. Sem `offers`: o
+ * preço não é publicado, por regra do CAU (`servicos.ts`).
+ */
+export const dadosDosServicos = (site: URL) =>
+  servicos.map(({ nome, texto, exigeVisita }) => ({
+    '@context': 'https://schema.org' as const,
+    '@type': 'Service' as const,
+    name: nome,
+    description: texto,
+    url: new URL('/servicos', site).href,
+    provider: giordanna(site),
+    areaServed: exigeVisita
+      ? pessoa.cidadesDeAtuacao.map((cidade) => ({
+          '@type': 'City' as const,
+          name: `${cidade}, ${pessoa.estado}`,
+        }))
+      : { '@type': 'Country' as const, name: 'Brasil' },
+  }));
 
 /**
  * O JSON-LD pronto para ir dentro de um `<script>`. Nenhum campo do CMS aceita `<`, mas o

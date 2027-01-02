@@ -32,6 +32,14 @@ test('todo link de WhatsApp do site leva uma mensagem pronta', () => {
   assert.match(doProjeto.mensagem, /Entre Tons/);
 });
 
+test('o convite serve aos três visitantes do site: quem contrata, quem é parceiro e quem tem vaga', () => {
+  for (const visitante of [/projeto/, /escritório/, /vaga/])
+    assert.match(cta.apoio ?? '', visitante);
+  // A mensagem é escrita pelo visitante, e o site não sabe qual dos três ele é.
+  for (const { mensagem } of [cta, ctaDoProjeto('Entre Tons')])
+    assert.match(mensagem, /quero conversar com você\.$/);
+});
+
 test('um clique conta a página, o lugar e o domínio em que o site foi aberto', () => {
   const { resposta, contados } = clicar('?pagina=/projetos/entre-tons&lugar=convite');
   assert.equal(resposta.status, 204);

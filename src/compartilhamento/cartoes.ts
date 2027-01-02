@@ -12,6 +12,7 @@
 import { contato, hero, pessoa, projetos as grade } from '../config.ts';
 import { capaDe } from '../content.schema.ts';
 import { rotaDoProjeto } from '../rotas.ts';
+import { paginaDeServicos } from '../servicos.ts';
 
 export type Cartao = {
   /** Onde o Cartão é publicado, relativo à raiz do site. */
@@ -55,10 +56,11 @@ const fundoDe = (projeto: ProjetoDoCartao): { fundo?: string } => {
 };
 
 /**
- * Os Cartões do site, na ordem do sitemap: a home, a Grade, cada Projeto e o contato. Os
- * Projetos chegam já na Ordem, com as imagens como caminhos relativos à raiz do projeto.
+ * Os Cartões do site, na ordem do sitemap: a home, a Grade, cada Projeto, os Serviços e
+ * o contato. Os Projetos chegam já na Ordem, com as imagens como caminhos relativos à raiz do
+ * projeto.
  *
- * A home e o contato usam os renders do Preview; a Grade, a Capa do Projeto que a abre.
+ * A home e o contato usam os renders do Preview; os Serviços, um interior; a Grade, a Capa do Projeto que a abre.
  */
 export const cartoesDoSite = (projetos: readonly ProjetoDoCartao[]): Cartao[] => [
   {
@@ -81,6 +83,12 @@ export const cartoesDoSite = (projetos: readonly ProjetoDoCartao[]): Cartao[] =>
     olho: projeto.data.tipo,
     titulo: projeto.data.titulo,
   })),
+  {
+    arquivo: arquivoDoCartao('/servicos'),
+    fundo: 'src/assets/gineco-r04.webp',
+    titulo: paginaDeServicos.titulo,
+    subtitulo: paginaDeServicos.resumo,
+  },
   {
     arquivo: arquivoDoCartao('/contato'),
     fundo: 'src/assets/vitalis-d09.webp',

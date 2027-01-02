@@ -3,7 +3,7 @@
  *
  * A lista sai do conteúdo, e não de uma relação escrita à mão: um Projeto novo, cadastrado no
  * CMS, entra no sitemap no mesmo build em que ganha página. As páginas que não são conteúdo —
- * a home, a Grade e o contato — são as únicas escritas aqui, e uma rota nova de outro tipo entra
+ * a home, a Grade, os Serviços e o contato — são as únicas escritas aqui, e uma rota nova de outro tipo entra
  * nesta função, no lugar onde ela deve aparecer para o buscador.
  *
  * Fica fora dos endpoints por ser texto puro, verificável sem o runtime do Astro: o que os
@@ -11,8 +11,8 @@
  */
 
 /**
- * As rotas na ordem em que o sitemap as apresenta: a home, a Grade, cada Projeto na Ordem e,
- * por último, o contato.
+ * As rotas na ordem em que o sitemap as apresenta: a home, a Grade, cada Projeto na Ordem, os
+ * Serviços e, por último, o contato.
  * Sem barra final, a forma canônica do site (ADR 0007) — a única barra é a da home, que é a
  * raiz do domínio e não existe sem ela.
  */
@@ -20,6 +20,7 @@ export const rotasPublicas = (slugs: readonly string[]): string[] => [
   '/',
   '/projetos',
   ...slugs.map(rotaDoProjeto),
+  '/servicos',
   '/contato',
 ];
 

@@ -12,12 +12,13 @@ import {
 const site = new URL('https://giordannapereira.arq.br');
 const locs = (xml: string) => [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => url ?? '');
 
-test('as rotas abrem pela home e pela Grade, seguem na Ordem dos Projetos e fecham no contato', () => {
+test('as rotas abrem pela home e pela Grade, seguem na Ordem dos Projetos, passam pelos Serviços e fecham no contato', () => {
   assert.deepEqual(rotasPublicas(['edificio-vitalis', 'mirante-cestes']), [
     '/',
     '/projetos',
     '/projetos/edificio-vitalis',
     '/projetos/mirante-cestes',
+    '/servicos',
     '/contato',
   ]);
 });
@@ -28,6 +29,7 @@ test('o sitemap publica uma URL absoluta por rota, sem barra final fora da home'
     'https://giordannapereira.arq.br/',
     'https://giordannapereira.arq.br/projetos',
     'https://giordannapereira.arq.br/projetos/edificio-vitalis',
+    'https://giordannapereira.arq.br/servicos',
     'https://giordannapereira.arq.br/contato',
   ]);
 });

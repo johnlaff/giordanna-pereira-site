@@ -64,3 +64,17 @@ test('a marca é nomeada pelo texto que mostra, no cabeçalho e no rodapé', asy
   }
   await expect(page.locator('a.brand')).toHaveCount(2);
 });
+
+// O cabeçalho é fixo: um item que passa da borda some da tela sem alargar a página, e a
+// varredura de larguras não o vê.
+test('em 320 px o menu cabe inteiro e o botão do WhatsApp fica numa linha', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto('/');
+  await page.evaluate(() => document.fonts.ready);
+  for (const item of await page.locator('.nav a').all()) {
+    const caixa = await item.boundingBox();
+    expect(caixa!.x + caixa!.width).toBeLessThanOrEqual(320);
+  }
+  for (const botao of await page.locator('main .btn').all())
+    expect((await botao.boundingBox())!.height).toBeLessThan(64);
+});

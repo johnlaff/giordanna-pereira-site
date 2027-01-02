@@ -36,7 +36,7 @@ export interface LugarNaGrade {
 
 /**
  * Onde a grade deixa de ter três colunas e onde deixa de ter duas. As mesmas medidas estão
- * nas media queries de `src/pages/projetos/index.astro`, do outro lado — lá em `max-width`,
+ * nas media queries de `CardsDeProjetos.astro`, do outro lado — lá em `max-width`,
  * um pixel abaixo. Um desacordo entre as duas não quebra a página: faz o navegador baixar a
  * variante da largura errada, em silêncio.
  */

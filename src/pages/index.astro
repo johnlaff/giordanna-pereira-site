@@ -1,4 +1,6 @@
 ---
+import { getCollection } from 'astro:content';
+import CardsDeProjetos from '../components/CardsDeProjetos.astro';
 import CTA from '../components/CTA.astro';
 import Depoimentos from '../components/Depoimentos.astro';
 import Ferramentas from '../components/Ferramentas.astro';
@@ -7,7 +9,8 @@ import Revelar from '../components/Revelar.astro';
 import Sobre from '../components/Sobre.astro';
 import { arquivoDoImg, variantesDoRetrato } from '../components/variantes';
 import { dadosDoPerfil, dadosDoWebSite } from '../compartilhamento/dados-estruturados';
-import { cta, sobre } from '../config';
+import { cta, projetos as grade, sobre } from '../config';
+import { ordenarProjetos } from '../content.schema';
 import Base from '../layouts/Base.astro';
 
 if (Astro.site === undefined)
@@ -16,6 +19,8 @@ const retrato = {
   caminho: await arquivoDoImg(variantesDoRetrato),
   textoAlternativo: sobre.retratoAlt,
 };
+/** Os três que abrem a Ordem, que é a Giordanna quem define no CMS. */
+const primeiros = ordenarProjetos(await getCollection('projetos')).slice(0, 3);
 ---
 
 <Base
@@ -27,7 +32,42 @@ const retrato = {
   <Revelar />
   <Hero />
   <Sobre />
+  <section class="shell">
+    <div class="sec-head projetos-da-home">
+      <h2 class="sec-title">{grade.titulo}</h2>
+      <span class="sec-rule" aria-hidden="true"></span>
+      <a href="/projetos">{grade.verTodos}</a>
+    </div>
+    <CardsDeProjetos projetos={primeiros} />
+  </section>
   <Ferramentas />
   <Depoimentos />
   <CTA {...cta} class="shell rv" />
 </Base>
+
+<style>
+  .projetos-da-home a {
+    padding: 12px 0;
+    color: var(--ink);
+    text-underline-offset: 5px;
+    text-decoration-thickness: 1px;
+    transition: color 0.3s;
+  }
+  .projetos-da-home a:hover {
+    color: var(--ink-soft);
+  }
+  /* No celular o fio ocupa a linha inteira: o link sobe para o lado do título. */
+  @media (max-width: 640px) {
+    .projetos-da-home {
+      justify-content: space-between;
+    }
+    .projetos-da-home .sec-rule {
+      order: 1;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .projetos-da-home a {
+      transition: none;
+    }
+  }
+</style>
